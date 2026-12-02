@@ -3,7 +3,7 @@
   const $=id=>document.getElementById(id), config=window.GALPAO_CONFIG;
   let clerk,card,timer,generation=0;
   const requests=new Set();
-  const reset=message=>{clearTimeout(timer);generation++;requests.forEach(c=>c.abort());requests.clear();$('panel').replaceChildren();card=null;$('panel').hidden=true;$('account').hidden=true;$('access').hidden=false;$('message').textContent=message;};
+  const reset=message=>{window.GalpaoCamera?.destroy();clearTimeout(timer);generation++;requests.forEach(c=>c.abort());requests.clear();$('panel').replaceChildren();card=null;$('panel').hidden=true;$('account').hidden=true;$('access').hidden=false;$('message').textContent=message;};
   async function request(body,query=''){
     const current=generation,controller=new AbortController();requests.add(controller);
     const timeout=setTimeout(()=>controller.abort(),20000);
