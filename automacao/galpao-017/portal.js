@@ -26,7 +26,7 @@
         await request({entity_id:data.entity_id,service:domain+'.'+service});
         await refresh();
       }};
-      $('panel').hidden=false;$('account').hidden=false;$('access').hidden=true;
+      $('panel').hidden=false;$('account').hidden=false;$('access').hidden=true;window.GalpaoCamera?.render();
       if(!document.hidden)timer=setTimeout(refresh,15000);
     }catch(e){if(current!==generation)return;reset(e.message);$('login').hidden=!!clerk.session;$('account').hidden=!clerk.session;timer=setTimeout(refresh,30000);}
   }
@@ -36,11 +36,11 @@
     await new Promise((resolve,reject)=>{ui.onload=resolve;ui.onerror=()=>reject(new Error('Não foi possível carregar a tela de login.'));document.head.append(ui);});
     const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@clerk/clerk-js@6/dist/clerk.browser.js';script.crossOrigin='anonymous';script.setAttribute('data-clerk-publishable-key',config.clerkPublishableKey);
     await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=()=>reject(new Error('Não foi possível carregar o login.'));document.head.append(script);});
-    clerk=window.Clerk;
+    clerk=window.Clerk;window.GalpaoCamera?.setClerk(clerk);
     const destination=location.origin+location.pathname;
     await clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor},signInForceRedirectUrl:destination,signUpForceRedirectUrl:destination,appearance:{variables:{colorPrimary:'#b79b64',borderRadius:'16px'}}});
     $('login').onclick=()=>clerk.openSignIn({forceRedirectUrl:destination});
-    $('logout').onclick=async()=>{reset('Sessão encerrada.');await clerk.signOut({redirectUrl:destination});};
+    $('logout').onclick=async()=>{window.GalpaoCamera?.destroy('Sessão encerrada.');reset('Sessão encerrada.');await clerk.signOut({redirectUrl:destination});};
     let sessionId;
     clerk.addListener(({session})=>{
       if(session?.id===sessionId)return;sessionId=session?.id;

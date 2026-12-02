@@ -1,5 +1,7 @@
 window.GALPAO_CONFIG={
   "api": "https://project-pyfyj.vercel.app/api/ha-galpao",
+  "mediaSessionApi": "https://ha.agoracons.com.br/galpao-media/017/session",
+  "mediaStream": "https://ha.agoracons.com.br/galpao-media/017/live.m3u8",
   "clerkPublishableKey": "pk_live_Y2xlcmsuYXByZXNlbnRhY29lcy5hZ29yYWNvbnMuY29tLmJyJA",
   "card": {
     "type": "custom:agora-property-card",
