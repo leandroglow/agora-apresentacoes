@@ -107,7 +107,7 @@
   }
 
   async function start() {
-    if (active) return;
+    if (active || !clerk?.session || document.hidden || document.getElementById('panel').hidden || document.getElementById('cameras').hidden) return;
     active = true; generation += 1; retries = 0;
     const current = generation; button.disabled = true; status.textContent = 'Autorizando vídeo…';
     stopButton.hidden = false;
@@ -128,9 +128,9 @@
     status = el('p', 'camera-status', ''); status.setAttribute('role', 'status');
     stopButton = el('button', 'camera-stop', 'Parar vídeo'); stopButton.type = 'button';
     stopButton.hidden = true; stopButton.onclick = () => destroy();
-    host.append(heading, video, status, stopButton); document.getElementById('panel').append(host);
+    host.append(heading, video, status, stopButton); document.getElementById('camera-slot').append(host);
   }
 
-  window.GalpaoCamera = { render, destroy, setClerk: client => { clerk = client; } };
+  window.GalpaoCamera = { render, start, destroy, setClerk: client => { clerk = client; } };
   document.addEventListener('visibilitychange', () => { if (document.hidden) destroy('Vídeo pausado ao ocultar a aba.'); });
 })();

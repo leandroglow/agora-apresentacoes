@@ -1,3 +1,128 @@
-<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Galpão 017 · Ágora Automação</title><link rel="stylesheet" href="portal.css?v=20261202-video2"></head>
-<body><div id="access"><h1>ÁGORA <small>AUTOMAÇÃO</small></h1><h2>Galpão 017</h2><p id="message" role="status">Carregando acesso seguro…</p><button id="login" hidden>Entrar com conta Ágora</button></div><div id="account" hidden><span>Galpão 017 · acesso restrito</span><nav><button id="logout">Sair</button></nav></div><main id="panel" hidden></main><script src="config.js?v=20261202-camera"></script><script src="card.js?v=20261025-rotinas"></script><script src="camera.js?v=20261202-video2"></script><script src="portal.js?v=20261202-video2"></script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111212">
+<meta name="description" content="Automação do Galpão 017 da Ágora Construtora.">
+<meta name="robots" content="noindex,nofollow">
+<title>Galpão 017 · Ágora Automação</title>
+<link rel="icon" href="marca.svg">
+<link rel="preload" as="image" href="galpao.webp">
+<link rel="preload" as="font" href="Montserrat.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="portal.css?v=20261211-017a">
+<script defer src="config.js?v=20261211-017a"></script>
+<script defer src="camera.js?v=20261211-017a"></script>
+<script defer src="card.js?v=20261211-017a"></script>
+<script defer src="portal.js?v=20261211-017a"></script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="building"></div></div>
+<section id="access" class="panel" aria-labelledby="access-title">
+  <div class="brand">ÁGORA<span>AUTOMAÇÃO</span></div>
+  <h1 id="access-title">Galpão <span>017</span></h1>
+  <p id="message" role="status">Carregando acesso seguro…</p>
+  <button id="login" class="reset" hidden>Entrar com conta Ágora</button>
+  <button id="retry" class="reset" hidden>Tentar novamente</button>
+  <button id="leave" class="quiet" hidden>Sair da conta</button>
+</section>
+<div id="panel" hidden>
+<header class="frame">
+  <div class="head">
+    <a class="brand" href="#inicio" aria-label="Ágora Automação, início">ÁGORA<span>AUTOMAÇÃO</span></a>
+    <nav aria-label="Menu principal">
+      <a href="#inicio" aria-current="page"><i data-icon="LayoutGrid"></i>Visão geral</a>
+      <a href="#cameras"><i data-icon="Video"></i>Câmeras</a>
+      <a href="#rotinas"><i data-icon="Zap"></i>Rotinas</a>
+    </nav>
+    <div class="utility">
+      <button class="sync" title="Atualizar dados" aria-label="Atualizar dados" id="sync"><i data-icon="RotateCcw"></i><span id="fresh">Atualizar</span></button>
+      <button class="circle" aria-label="Ajustes do painel" data-settings><i data-icon="SlidersHorizontal"></i></button>
+    </div>
+  </div>
+</header>
+<main class="frame">
+  <div class="intro">
+    <div class="place"><i data-icon="MapPin"></i>Indaiatuba, SP</div>
+    <h1>Galpão <span>017</span></h1>
+    <div class="today"><span id="date"></span><span class="time"><i data-icon="Clock3"></i><time id="clock"></time></span></div>
+  </div>
+  <section id="inicio" aria-label="Visão geral">
+    <div class="main-grid">
+      <article class="panel gate">
+        <div class="gate-content">
+          <div class="gate-text">
+            <i class="gate-icon" data-icon="Warehouse"></i>
+            <h2>Portão</h2>
+            <p class="sub" role="status" id="gate-state">Consultando…</p>
+          </div>
+          <div class="door" aria-hidden="true"><div class="housing"><div class="slats"></div></div></div>
+        </div>
+        <div class="gate-actions" aria-label="Comandos do portão" role="group">
+          <button disabled data-gate="1" class="featured"><i data-icon="LockKeyholeOpen"></i>Abrir</button>
+          <button disabled data-gate="0"><i data-icon="Pause"></i>Pausar</button>
+          <button disabled data-gate="-1"><i data-icon="LockKeyhole"></i>Fechar</button>
+        </div>
+      </article>
+      <button disabled class="panel lamp" data-light="0" role="switch" aria-checked="false" aria-label="Fachada">
+        <span class="photo off"></span><span class="photo on"></span>
+        <span class="lamp-top"><i data-icon="Lightbulb"></i><span class="switch"></span></span>
+        <span class="lamp-title">Fachada<span class="sub">Consultando…</span></span>
+      </button>
+      <button disabled class="panel lamp" data-light="1" role="switch" aria-checked="false" aria-label="Piso 2">
+        <span class="photo off"></span><span class="photo on"></span>
+        <span class="lamp-top"><i data-icon="Lightbulb"></i><span class="switch"></span></span>
+        <span class="lamp-title">Piso 2<span class="sub">Consultando…</span></span>
+      </button>
+    </div>
+    <div class="more-grid">
+      <article class="panel cameras">
+        <div class="section-head"><h2><i data-icon="Video"></i>Câmeras</h2></div>
+        <button class="camera-tile" id="watch" aria-label="Ver câmera Intelbras ao vivo">
+          <i data-icon="CirclePlay"></i><span>Intelbras<strong>Ver ao vivo</strong></span>
+        </button>
+      </article>
+      <article class="panel weather" aria-label="Clima do galpão">
+        <div class="conditions">
+          <div class="degrees"><span id="weather-icon"></span><b id="temperature">—</b><span id="unit"></span></div>
+          <div class="forecast"><b id="condition">Clima indisponível</b><span id="humidity"></span></div>
+        </div>
+        <div class="cycle" aria-label="Ciclo do dia">
+          <svg class="orbit" viewBox="0 0 400 58" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 53 H400" class="line"/>
+            <path d="M16 53 Q200 -40 384 53" class="path"/>
+            <path d="M16 53 Q200 -40 384 53" pathLength="100" id="lit-path"/>
+          </svg>
+          <span class="sunpoint"></span>
+        </div>
+        <div class="sun-times"><span><i data-icon="Sunrise"></i><time id="rise">—</time></span><span>Nascer e pôr do sol</span><span><time id="set">—</time><i data-icon="Sunset"></i></span></div>
+      </article>
+    </div>
+  </section>
+  <section id="cameras" hidden aria-label="Câmeras">
+    <div class="section-head"><h2><i data-icon="Video"></i>Câmeras</h2></div>
+    <div id="camera-slot"></div>
+  </section>
+  <section id="rotinas" hidden aria-label="Rotinas">
+    <div class="section-head"><h2><i data-icon="Zap"></i>Rotinas</h2><span>Iluminação</span></div>
+    <div class="scenes"></div>
+    <div class="room-states"></div>
+  </section>
+</main>
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="section-head"><h2 id="settings-title">Ajustes do painel</h2><button class="circle" aria-label="Fechar ajustes" data-close><i data-icon="X"></i></button></div>
+  <p id="checked-at"></p>
+  <p>O portão não informa a posição. Confira a câmera antes de movimentá-lo.</p>
+  <fieldset><legend>Imagem de fundo</legend>
+    <div class="backgrounds">
+      <button data-scene="galpao" aria-pressed="true"><img src="galpao.webp" alt="">Galpão ao entardecer</button>
+      <button data-scene="fachada" aria-pressed="false"><img src="fachada.webp" alt="">Fachada Ágora</button>
+    </div>
+  </fieldset>
+  <button class="pref" id="showclock" role="switch" aria-checked="true">Mostrar relógio<span class="switch"></span></button>
+  <button class="reset" id="logout">Sair da conta</button>
+</dialog>
+</div>
+<div id="toast" role="status"></div>
+</body>
+</html>
