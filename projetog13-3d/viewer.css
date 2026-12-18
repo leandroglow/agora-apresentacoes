@@ -1,5 +1,15 @@
 :root { font:15px Inter,ui-sans-serif,system-ui,sans-serif; color:#f5f0e7; background:#171513; color-scheme:dark; --gold:#dfca8f; --line:#d0b87355; }
 * { box-sizing:border-box; }
+.title small {font-size:.75em;color:var(--gold);margin-left:4px;letter-spacing:.6px}
+#roof {width:100%;margin-top:8px;color:var(--gold);font-size:12px}
+#roof[aria-pressed=true] {border-color:var(--gold)}
+#section-control {font-size:12px;margin-top:8px}
+#section-control:not([hidden]) {display:flex;gap:5px;align-items:center}
+#viewport {overflow:hidden}
+.pin {position:absolute;transform:translate(-50%,-100%);pointer-events:none;font-size:11px;padding:4px 6px;background:#1d1a17e8;border:1px solid #ebd8a4;color:#fff;border-radius:6px;white-space:nowrap}
+.pin:after{content:'';position:absolute;bottom:-4px;left:calc(50% - 3px);width:6px;height:6px;border-radius:100%;background:#ebd8a4}
+@media(max-width:420px){header .title span{letter-spacing:.65px}header .title strong{white-space:nowrap}header.topbar{gap:8px;padding-inline:9px}header .pdf{white-space:nowrap;padding:8px 6px}#viewport .pin{font-size:9px;padding:3px 4px}}
+@media(max-width:350px){header .brand{display:none}}
 body { margin:0; height:100dvh; overflow:hidden; background:radial-gradient(circle at 65% 28%,#3a3028,#171513 58%); }
 header { height:76px; display:flex; align-items:center; gap:28px; padding:12px 26px; border-bottom:1px solid #d0b87340; background:#171513e8; }
 .brand { font-weight:800; letter-spacing:2.5px; color:var(--gold); }
