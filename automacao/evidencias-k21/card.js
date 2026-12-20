@@ -239,6 +239,19 @@
     .property .routines[hidden],.property .weather[hidden],.property [data-routine-group][hidden] {display:none!important;}
     .property .intro-grid.routines-only {grid-template-columns:minmax(0,900px);}
     @media(max-width:600px){.property .routines{padding:24px;min-height:0}.property .routines .routine-grid{grid-template-columns:1fr}}
+    /* Identidade visual Ágora, preservando os controles do K21. */
+    :host {--gold:#e2c48a;--ink:#f8f6f1;--muted:#c0bfbb;--line:rgba(255,255,255,.14);font-family:Montserrat,"Segoe UI",sans-serif}
+    .page {padding:0 6% 36px;background:#101112!important}
+    .page::before {background:linear-gradient(180deg,#0b0d0fe0,#10121450 35%,#101112f5 85%,#101112),linear-gradient(90deg,#121416c9,transparent 68%),url('${ROOT}casa-ambiente.png') top right/auto 800px no-repeat;filter:grayscale(.8)}
+    .shell {max-width:1210px}.top{min-height:88px;align-items:center;border-bottom:1px solid var(--line)}
+    .brand-main{font-size:29px;letter-spacing:.085em}.brand-sub{color:var(--gold);font-weight:500;letter-spacing:.32em}.brand-property{color:var(--gold)}
+    .nav{border:0;background:none;box-shadow:none;backdrop-filter:none;gap:clamp(12px,2vw,30px)}.nav button{border-radius:0;padding:31px 4px;color:#d2d2d1}.nav button[aria-selected="true"]{color:var(--gold);background:none;box-shadow:inset 0 -2px var(--gold)}
+    .avatar{width:44px;height:44px;border-color:#ffffff40;background:#1c1d1f70}.hero{min-height:clamp(180px,25vw,270px);display:flex;flex-direction:column;justify-content:center;padding:25px 0}.hero h1{font-size:clamp(3rem,5.25vw,5.2rem);letter-spacing:-.036em}
+    .card,.card:not(.lighting):not(.weather){border-radius:22px;border:1px solid var(--line);background:linear-gradient(118deg,#303134e6,#212123ec 68%);box-shadow:inset 0 1px #ffffff08,0 8px 32px #0002}
+    .card h2,.property .room h2{font-family:Montserrat,"Segoe UI",sans-serif;font-size:1.35rem;font-weight:550;letter-spacing:-.027em}.property .room.light-room{background:linear-gradient(118deg,#303134e6,#212123ec 68%)!important;color:#f8f6f1}
+    .property .room .device{background:linear-gradient(135deg,#343538,#202123);border-color:#ffffff20;border-radius:15px}.property .room .device.is-on{border-color:#dbb66e8c;background:linear-gradient(135deg,#6b5c3c,#302b23)}
+    .property .room-nav button{background:#ffffff08;border-color:#ffffff24;color:#ddd}.property .room-nav button.active{background:#e2c48a22;border-color:#e2c48a88;color:#f3dca8}.weather{background:#252629!important}.property .routine-grid button{background:linear-gradient(135deg,#ffffff10,#ffffff04)}
+    @media(max-width:720px){.page{padding:0 5% 28px}.top{padding-top:14px;min-height:0}.nav{grid-column:1/-1;grid-row:2;justify-self:stretch;justify-content:center;overflow-x:auto}.nav button{padding:14px 8px;white-space:nowrap}.hero{min-height:175px}.hero h1{font-size:clamp(2.5rem,10vw,3.6rem)}}
     @media (prefers-reduced-motion:reduce) { * { transition:none!important; animation:none!important; } }
   `;
 
