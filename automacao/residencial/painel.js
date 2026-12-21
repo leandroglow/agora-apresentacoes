@@ -2,6 +2,8 @@ const casa=document.documentElement.dataset.home==='casa';
 const {mountIrrigation}=casa?{}:await import('../evidencias-k21/irrigacao.js?v=1');
 const {renderPrograms}=casa?{}:await import('../evidencias-k21/programas.js?v=20261104');
 const home=casa?await import('../agora-casa/remote.js?v=2012v1'):null;
+const {bindBedroom}=casa?await import('../agora-casa/quarto.js?v=2112v1'):{};
+let bedroom,manualBedroom=false;
 const cfg=casa?{api:'https://project-pyfyj.vercel.app/api/ha-casa',
  clerkPublishableKey:'pk_live_Y2xlcmsuYXByZXNlbnRhY29lcy5hZ29yYWNvbnMuY29tLmJyJA'}:window.K21_CONFIG;
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
@@ -20,7 +22,7 @@ const icon=n=>`<svg aria-hidden="true" viewBox="0 0 24 24" class="ico">${paths[n
 const groups=cfg.card?.groups||[],devices=casa?home.DEVICES:groups.flatMap(g=>g.items),
  list=type=>devices.filter(d=>d.id.startsWith(type+'.')),scenes=list('scene'),sounds=list('media_player'),switches=list('switch');
 const rooms=groups.map((g,i)=>({...g,i,s:g.items.filter(d=>d.id.startsWith('switch.'))})).filter(g=>g.s.length||g.items.some(d=>d.id===scenes[4]?.id));
-const nav=casa?[['inicio','LayoutGrid','Visão geral'],['luzes','Lightbulb','Luzes'],['tv','tv','TV'],['locais','MapPin','Locais']]:
+const nav=casa?[['inicio','LayoutGrid','Visão geral'],['luzes','Lightbulb','Luzes'],['tv','tv','TV'],['som','audio','Som'],['locais','MapPin','Locais']]:
  [['inicio','LayoutGrid','Visão geral'],['ambientes','House','Ambientes'],['rotinas','Zap','Rotinas'],['som','audio','Som'],['irrigacao','Droplets','Irrigação']];
 const available=s=>s&&s.state&&!['unavailable','unknown'].includes(s.state);
 const label=(s,v)=>{const el=$(s); if(el)el.textContent=v};
@@ -36,13 +38,13 @@ function clear(message,again=false){
  login.hidden=!!session;$('#leave').hidden=!session;$('#retry').hidden=!again;toast('');
 }
 const live=v=>v===epoch&&session?.id&&window.Clerk?.session?.id===session.id;
-async function request(body,cover){
+async function request(body,cover,light){
  const v=epoch;if(!live(v))throw Error('Sessão encerrada.');
  const token=await session.getToken();if(!token||!live(v))throw Error('Entre novamente.');
  const controller=new AbortController();pending.add(controller);
  const timeout=setTimeout(()=>controller.abort(),15000);
  try{
-  const url=new URL(cfg.api);if(cover)url.search=new URLSearchParams(cover);
+  const url=new URL(cfg.api);if(light)url.searchParams.set('luz',light);if(cover)url.search=new URLSearchParams(cover);
   const r=await fetch(url,{method:body?'POST':'GET',cache:'no-store',credentials:'omit',redirect:'error',headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,signal:controller.signal});
   if(!r.ok)throw Object.assign(Error('Não foi possível confirmar a conexão.'),{status:r.status});
   const data=await (cover?r.blob():r.json());
@@ -95,7 +97,7 @@ async function start(){
  clerk.addListener(({session:s})=>choose(s));choose(clerk.session);
 }
 $('#retry').onclick=()=>session?refresh():location.reload();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session)refresh()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session){manualBedroom=true;refresh()}});
 window.addEventListener('pagehide',()=>{if(session)clear('Verificando sessão…')});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 const title=casa?'Ágora <em>Casa</em>':'Evidências <em>K21</em>';
@@ -129,12 +131,15 @@ function evidence(){
  <section class="card statusgrid" data-show="inicio rotinas">${list('sensor').map(s=>`<div>${esc(s.label.replace('Temperatura interna · ',''))}<b data-sensor="${s.id}"></b></div>`).join('')}</section>`;
 }
 function house(){
- return `<section data-show="inicio luzes"><div class="lamps">${devices.slice(0,4).map((d,i)=>tile(d,i,true)).join('')}</div></section>
+ return `<section data-show="inicio luzes"><div class="lamps">${devices.slice(0,4).map((d,i)=>tile(d,i,true)).join('')}
+ <button class="toggle biglamp lamp4" id="bedroom" aria-pressed="false" disabled aria-label="Quarto, luz do teto"><span class="glow"></span>${icon('LampCeiling')}<span class="caption">Quarto<small>Consultando…</small></span><i></i></button></div></section>
  <div class="dual" data-show="inicio tv"><section class="card television">
  <div class="track"><div class="screen"></div><div><small>Sala</small><h2>TV Samsung</h2><small data-tv-state></small></div>
  <button data-entity="media_player.tv" class="circle power" disabled>${icon('Power')}</button></div>
  <div class="pair"><button id="details">${icon('Info')}Detalhes</button>${jump('tv','Controle remoto')}</div>
  <div id="tvInfo" hidden></div><div data-tv-host hidden></div></section>${weather}</div>
+ <section data-show="inicio som" class="music-home">
+ ${sound({id:'media_player.alexa_agora_casa',label:'Alexa · Casa'})}</section>
  <section data-show="inicio locais" class="others">${head('MapPin','Outros locais')}<div class="switches">${devices.slice(4).map((d,i)=>tile(d,i)).join('')}</div>
  <small class="locked">${icon('LockKeyhole')} Motor bloqueado</small></section>`;
 }
@@ -145,7 +150,10 @@ function mount(){
  <div id="account" hidden><small id="stamp"></small><button id="logout">${icon('exit')} Sair da conta</button></div></header>
  <div class="hero"><div class="kicker">${icon('House')}${casa?'Residência':'Indaiatuba, SP'}</div><h1>${title}</h1><div class="meta"><span id="date"></span>${icon('Clock3')}<span id="clock"></span></div></div>
  <main>${casa?house():evidence()}</main><footer>ÁGORA <span>/</span> AUTOMAÇÃO <b id="updated"></b></footer></div>`;
- if(casa)remote=new home.Remote($('.television'),send,toast);
+ if(casa){
+  remote=new home.Remote($('.television'),send,toast);
+  bedroom=bindBedroom($('#bedroom'),request,toast);
+ }
  else irrig=mountIrrigation($('#irrigacao-zonas'),{request,refresh});
  select(location.hash.slice(1),false);
 }
@@ -197,8 +205,16 @@ function paint(data){
  }
  if(casa){
   remote.update(states);
+  bedroom(data.bedroomOnline===true,manualBedroom);manualBedroom=false;
+  const echo=$('.music-home [data-media]');
+  paintSpeaker(echo);
+  if(!data.echoLinked){
+   echo.querySelector('h3').textContent='Aguardando vínculo';
+   echo.querySelector('.artist').textContent='Alexa da casa ainda não cadastrada';
+   echo.querySelectorAll('button,input').forEach(el=>el.disabled=true);
+  }
   const t=states['media_player.tv']?.attributes||{};
-  label('#tvInfo',[t.source,t.media_title,Number.isFinite(t.volume_level)?'Volume '+Math.round(t.volume_level*100)+'%':''].filter(Boolean).join(' · ')||'Sem informações da TV.');
+  label('#tvInfo',[t.source,t.media_title,Number.isFinite(t.volume_level)?'Volume '+Math.round(t.volume_level*100)+'%':''].filter(Boolean).join(' · ')||(states['media_player.tv']?.state==='unavailable'?'Sem conexão com a Samsung pelo SmartThings.':'Sem informações da TV.'));
   return;
  }
  for(const b of all('[data-scene]'))b.disabled=!states[b.dataset.scene]||states[b.dataset.scene].state==='unavailable';
@@ -212,7 +228,7 @@ function paint(data){
 function paintSpeaker(n){
  const id=n.dataset.media,s=states[id],a=s?.attributes||{},bits=a.supported_features||0,ok=available(s);
  n.querySelector('h3').textContent=a.media_title||(!ok?'Indisponível':({playing:'Reproduzindo',paused:'Em pausa',off:'Desligada'})[s.state]||'Pronta para tocar');
- const other=id===sounds[0].id?sounds.slice(1).filter(d=>states[d.id]?.state==='playing').map(d=>d.label.replace('Alexa · ','')).join(', '):'';
+ const other=id===sounds[0]?.id?sounds.slice(1).filter(d=>states[d.id]?.state==='playing').map(d=>d.label.replace('Alexa · ','')).join(', '):'';
  n.querySelector('.artist').textContent=[...new Set([a.media_artist,a.media_album_name].filter(Boolean))].join(' · ')||(!a.media_title&&other?'Tocando em '+other:'');
  n.querySelectorAll('button').forEach((b,i)=>{b.disabled=!ok||!(bits&[16,16385,32][i]);if(i===1)b.innerHTML=icon(s?.state==='playing'?'Pause':'play')});
  const vol=n.querySelector('input');vol.disabled=!ok||!(bits&4);if(document.activeElement!==vol)vol.value=Math.round((a.volume_level||0)*100);
@@ -229,7 +245,7 @@ app.addEventListener('click',async e=>{
  if(b.id==='menu'){const m=$('#account');m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));return}
  $('#account').hidden=true;$('#menu').setAttribute('aria-expanded','false');
  if(b.id==='logout')return $('#leave').click();
- if(b.classList.contains('sync'))return refresh();
+ if(b.classList.contains('sync')){manualBedroom=true;return refresh()}
  if(b.dataset.tab||b.dataset.go)return select(b.dataset.tab||b.dataset.go);
  if(b.id==='details'){$('#tvInfo').hidden=!$('#tvInfo').hidden;return}
  if(b.id==='onOnly'){filter=!filter;showRooms();return}

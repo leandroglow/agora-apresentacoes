@@ -1,0 +1,13 @@
+@media(min-width:941px){
+ .lamps{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .biglamp{aspect-ratio:1.1;min-height:166px;padding:clamp(14px,1.4vw,21px)}
+}
+@media(max-width:940px){
+ #bedroom{grid-column:1/-1;min-height:92px;aspect-ratio:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;background:var(--glass)}
+ #bedroom .glow{background-size:0}
+ #bedroom .glow:after{background:radial-gradient(ellipse at 62% -50%,#e5bb76a8,transparent 59%)}
+ #bedroom i{top:50%;transform:translateY(-50%)}
+ #bedroom .caption{font-size:16px}
+ #bedroom .caption small{font-size:12px}
+ #bedroom .caption small:before{content:"Luz do teto · "}
+}
