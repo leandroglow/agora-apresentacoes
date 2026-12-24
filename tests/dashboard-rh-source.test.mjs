@@ -131,3 +131,12 @@ test('the forecast serializes only the last four digits of valid Pix keys',()=>{
  for(const p of people.slice(0,2)) assert.equal(JSON.stringify(out).includes(p.pix.key),false);
  assert.ok(out.slice(2).every(p=>p.pix===undefined));
 });
+test('reviewed cutoff survives the Master API and repeated dashboard reads',async()=>{
+ const files=seed();
+ files.forecast123456.periodClose={group:'g',payment:'2026-11-20',start:'2026-11-09',end:'2026-11-18',rows:[{id:'p1',days:7}]};
+ for(let i=0;i<2;i++){
+  const source=await resolve(files);
+  const card=forecast(sanitizeDashboardData({rhForecast:source}).rhForecast,now)[0];
+  assert.deepEqual([card.start,card.end,card.rows[0].normalDays,card.total],['2026-11-09','2026-11-18',7,600]);
+ }
+});

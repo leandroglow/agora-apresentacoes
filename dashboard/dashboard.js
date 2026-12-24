@@ -1,6 +1,6 @@
 import {billing} from './faturamento.js?v=181226';
 import {mountDirectory} from './link-directory.js?v=20261122-1';
-import {forecast,pixTypeLabel} from './rh-forecast.js?v=20261121-individual';
+import {forecast,pixTypeLabel} from './rh-forecast.js?v=20261224-cutoff2';
 import {copyPaymentPix} from './pix-clipboard.js?v=20261121-individual';
 import {renderFinancial,applyFinancialFilters} from './finance-view.js?v=20261211-1';
 'use strict';
