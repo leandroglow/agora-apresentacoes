@@ -27,12 +27,22 @@ export function forecast(raw, now = new Date()) {
     card.group=groups[0].label;
     try {
       const people=unique(groups[0].people,p=>p.id);
+      const close=f.periodClose;
+      const closed=close && close.group===groups[0].id && close.payment===paymentDate;
+      let paidDays;
+      if(closed){
+        if(!(day(close.start)>=start && day(close.end)<=end && day(close.start)<=day(close.end))) throw Error('Conferir datas do corte.');
+        paidDays=new Map(list(close.rows).map(row=>[row.id,row.days]));
+        if(people.some(p=>!finite(paidDays.get(p.id)))) throw Error('Conferir diárias do corte.');
+        card.start=close.start;
+        card.end=close.end;
+      }
       const events=unique(list(f.events).filter(e=>e && ['reported','confirmed'].includes(e.status)),e=>e.id || `${e.personId}/${e.date}/${e.type}`);
       const adjustments=unique(list(f.adjustments).filter(a=>a && a.id),a=>a.id);
       card.rows=people.map(p=>{
         let weekdays=0;
         for(let t=start;t<=end;t+=DAY) if(![0,6].includes(new Date(t).getUTCDay())) weekdays++;
-        const relevant=events.filter(e=>e.personId===p.id && day(e.date)>=start && day(e.date)<=end);
+        const relevant=events.filter(e=>e.personId===p.id && day(e.date)>=day(card.start) && day(e.date)<=day(card.end));
         const absences=new Set(relevant.filter(e=>e.type==='absence' && ![0,6].includes(new Date(day(e.date)).getUTCDay())).map(e=>e.date));
         // One additional day per person/date. A weekday already in the base is not an extra day.
         const extras=new Set(relevant.filter(e=>e.type==='extra' && e.days===1 && [0,6].includes(new Date(day(e.date)).getUTCDay())).map(e=>e.date));
@@ -41,7 +51,7 @@ export function forecast(raw, now = new Date()) {
         const pending=matched.filter(a=>a.status==='planned');
         const overdue=adjustments.filter(a=>a.personId===p.id && a.status==='open' && day(a.paymentDate)<end);
         const valid=finite(p.dailyLabor)&&finite(p.dailyCar)&&deductions.every(a=>finite(a.amount));
-        const normalDays=weekdays-absences.size, extraDays=extras.size;
+        const normalDays=closed?paidDays.get(p.id):weekdays-absences.size, extraDays=extras.size;
         const labor=valid?(normalDays+extraDays)*cents(p.dailyLabor):null;
         const car=valid?(normalDays+extraDays)*cents(p.dailyCar):null;
         const discount=valid?deductions.reduce((s,a)=>s+cents(a.amount),0):null;

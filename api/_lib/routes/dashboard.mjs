@@ -104,7 +104,7 @@ export async function loadRhForecast(raw, readDriveJson, now = new Date()) {
     }
     const activeAdjustments = adjustments.filter(a=>a.status!=='settled' && a.paymentDate<=last);
     const dates=[base.asOf,ledger.atualizado_em].filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x||'')).sort();
-    return { asOf: dates.at(-1), source: text(base.source, 800), sourceUrl: `https://drive.google.com/file/d/${ledgerId}/view`, groups: Array.isArray(base.groups) ? base.groups : [], events, attendance, notes: Array.isArray(base.notes) ? base.notes : [], calendarNotes: Array.isArray(base.calendarNotes) ? base.calendarNotes : [], adjustments:activeAdjustments };
+    return { periodClose: base.periodClose, asOf: dates.at(-1), source: text(base.source, 800), sourceUrl: `https://drive.google.com/file/d/${ledgerId}/view`, groups: Array.isArray(base.groups) ? base.groups : [], events, attendance, notes: Array.isArray(base.notes) ? base.notes : [], calendarNotes: Array.isArray(base.calendarNotes) ? base.calendarNotes : [], adjustments:activeAdjustments };
   } catch (error) { return { error: 'RH_FORECAST_UNAVAILABLE' }; }
 }
 export async function loadWorkday(raw, readDriveJson, now = new Date()) {
@@ -158,6 +158,11 @@ export function sanitizeDashboardData(raw) {
   const rf = record(src.rhForecast) ? src.rhForecast : {};
   const rows = (v, n=Infinity) => Array.isArray(v) ? v.filter(record).slice(0,n) : [];
   const rhForecast = {
+    periodClose: record(rf.periodClose) ? {
+      group: text(rf.periodClose.group,80), payment: text(rf.periodClose.payment,20),
+      start: text(rf.periodClose.start,20), end: text(rf.periodClose.end,20),
+      rows: rows(rf.periodClose.rows,100).map(p=>({id:text(p.id,80),days:number(p.days)}))
+    } : null,
     error:text(rf.error,120), asOf:text(rf.asOf,20), source:text(rf.source,800), sourceUrl:safeUrl(rf.sourceUrl),
     groups:rows(rf.groups,20).map(g=>({id:text(g.id,80),label:text(g.label,200),anchor:text(g.anchor,20),
       people:rows(g.people,100).map(p=>({id:text(p.id,80),name:text(p.name,160),dailyLabor:number(p.dailyLabor),dailyCar:number(p.dailyCar),pix:maskedPix(p.pix)}))})),
