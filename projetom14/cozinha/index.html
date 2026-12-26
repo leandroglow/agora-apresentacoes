@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101210">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Cozinha em L · M14 | Ágora Construtora</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' fill='%23101411'/%3E%3Ctext x='10' y='46' font-family='serif' font-size='45' fill='%23ddc484'%3EÁ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="cozinha.css">
+</head>
+<body>
+<header>
+ <div class="brand"><i>Á</i><div>ÁGORA<small>CONSTRUTORA</small></div></div>
+ <nav aria-label="Modos">
+  <button data-mode="model"><i data-i="Box"></i>Modelo 3D</button><button data-mode="build"><i data-i="Hammer"></i>Montagem</button><button data-mode="gallery"><i data-i="Images"></i>Imagens</button>
+ </nav>
+ <div class="tools"><button id="help" aria-label="Ajuda" title="Como usar"><i data-i="CircleHelp"></i></button><a href="manual-r07.pdf" class="manual" target="_blank" rel="noopener" title="Abrir manual em PDF"><i data-i="BookOpen"></i>Manual <span>PDF</span></a></div>
+</header>
+<main>
+ <section id="stage" aria-label="Área interativa">
+  <div id="view"><div id="loading">Carregando a cozinha…</div></div>
+  <div id="gallery" hidden><div id="frame"><img alt="Perspectiva da cozinha" id="photo" draggable="false"></div><button data-slide="-1" aria-label="Imagem anterior"><i data-i="ChevronLeft"></i></button><button data-slide="1" aria-label="Próxima imagem"><i data-i="ChevronRight"></i></button><div id="film"></div></div>
+  <div class="heading"><div class="kicker">SALTO &nbsp; / &nbsp; M14 <b></b> R07</div><h1>Cozinha em L</h1><div class="sub" id="sub">Marcenaria sob medida</div></div>
+  <div id="views" class="pop"><button id="cam" class="glass" aria-expanded="false"><i data-i="View"></i><span>Visão geral</span><i data-i="ChevronDown"></i></button><div class="menu" id="cameraMenu" hidden></div></div>
+  <div id="labels"></div>
+  <div id="rail" class="glass">
+   <button data-action="reset" aria-label="Vista inicial" title="Vista inicial"><i data-i="RotateCcw"></i></button>
+   <button data-action="zoom" aria-label="Aproximar" title="Aproximar"><i data-i="Plus"></i></button>
+   <button data-action="out" aria-label="Afastar" title="Afastar"><i data-i="Minus"></i></button>
+   <button data-action="spin" aria-label="Giro automático" title="Giro automático"><i data-i="Rotate3d"></i></button>
+   <button data-action="full" aria-label="Tela cheia" title="Tela cheia"><i data-i="Maximize"></i></button>
+  </div>
+  <div id="details" hidden></div>
+  <div id="bottom">
+   <div id="focusbar" hidden></div>
+   <div id="dock" class="glass">
+    <button data-action="doors"><i data-i="DoorOpen"></i>Portas</button>
+    <button data-action="drawer"><i data-i="Rows3"></i>Gavetas</button>
+    <button data-action="inside"><i data-i="PanelsTopLeft"></i>Sem frentes</button>
+    <button data-action="explode"><i data-i="Expand"></i><span>Explodir</span></button>
+    <button data-action="measure"><i data-i="Ruler"></i>Medidas</button>
+    <button data-action="layers"><i data-i="Layers"></i>Camadas</button>
+   </div>
+   <div id="layerMenu" class="menu" hidden></div>
+  </div>
+  <div class="foot"><span>011 &nbsp; / &nbsp; SMART CITY</span><span id="hint">Arraste para girar · Use a roda para ampliar · Clique nas portas para abrir</span><span class="warn">Estudo para conferência</span></div>
+ </section>
+ <aside hidden id="guide"></aside>
+</main>
+<dialog id="modal"><button class="close" aria-label="Fechar"><i data-i="X"></i></button><section></section></dialog>
+<div role="status" id="msg" hidden></div>
+<noscript>Ative o JavaScript para ver o modelo ou abra o manual em PDF.</noscript>
+<script src="base.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
