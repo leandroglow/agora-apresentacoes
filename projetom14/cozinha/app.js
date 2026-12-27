@@ -6,7 +6,7 @@ let timer;
 function toast(t){$('#msg').textContent=t;$('#msg').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#msg').hidden=true,3500)}
 const T=THREE, V=(x,y,z)=>new T.Vector3(x,z,-y), clamp=T.MathUtils.clamp, pi=Math.PI, DEG=pi/180, $stage=$('#stage'),view=$('#view'), mm=x=>Number(x.toFixed(1)).toLocaleString('pt-BR'), mob=()=>innerWidth<=870&&innerHeight>570, reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const names={led:'Perfis de LED',D:'Tamponamento inferior',S:'Apoio do nicho',A04:'Aéreo direito',B04:'Balcão direito',A01:'Aéreo de canto',A02:'Aéreo do cooktop',A03:'Aéreo da janela',B01:'Balcão de canto',B02:'Pia e gaveteiro',B03:'Balcão do cooktop',T01:'Torre quente',T02:'Base da torre',T03:'Aéreo da torre',G01:'Lateral da geladeira',G02:'Armário da geladeira',N:'Nichos em Freijó',M:'Ajustes da torre',V:'Vistas e molduras',top:'Bancada',sink:'Cuba e torneira',fridge:'Brastemp BRM46MK',grille:'Respiro superior',plinth:'Rodapé de granito',eT:'Forno e micro-ondas',hob:'Cooktop',wall:'Janela J4 e paredes',decor:'Decoração'};
-const desc={led:'Seis perfis. Sem iluminação sob a geladeira.',D:'Gianduia de 15 mm. Perfil de LED apenas sobre as bancadas.',S:'Apoios do nicho superior.',B04:'Duas portas de 384 mm. P04 e P05 em painéis avulsos. Conferir a função de giro na central.',A04:'Duas portas de 426 mm. Frestas de 3 mm.',B02:'Quatro gavetas de 500 mm, com 12,5 mm de folga por lado. A divisória termina 32,5 mm antes da cuba de referência.',B01:'Canto reto com uma porta de 350,5 mm. Giro de 155° a conferir.',B03:'Três portas de 384 mm. Conferir o recorte e o apoio do cooktop na união com B04.',A01:'Canto com uma porta de 330,5 mm e giro de 155° a conferir.',A02:'Três portas de 426 × 729 mm. Fundo e interior em Branco TX.',A03:'Instalação a 1.600 mm do piso, alinhada à guarnição da janela J4.',T01:'Vão total de 830 mm. Vista de 30 mm somente contra a parede. Ventilação e etiqueta do micro-ondas pendentes.',T02:'Apoio da torre em quatro pés de 120 mm. Preservar o espaço de ventilação.',T03:'Duas portas sob a única grelha aparente.',G02:'G03 a 1.866 do piso. Vão de 100 acima da geladeira. Conferir o giro da porta.',G01:'Lateral de 15 mm voltada ao cooktop.',N:'MDF de 15 mm com recuo de 10 mm em relação à moldura Gianduia.',M:'Enquadramento dos eletros e separadores internos da torre. Conferir com os manuais.',V:'Acabamento Gianduia Trama. Vista superior de 100 mm.',plinth:'São Gabriel escovado, altura de 120 mm.',fridge:'621 × 1.766 × 721. Acima e junto ao MDF ficam 100 mm. Lado livre com 114 mm. Conferir o condensador, que pode exigir 150 atrás.',top:'São Gabriel escovado. Face inferior a 880 mm e topo a 940 mm do piso.',wall:'Guarnição da janela a 1.600 mm do piso.',sink:'Cuba de referência de 680 × 380 mm. Conferir presilhas e sifão.',hob:'Equipamento ilustrativo. Conferir o recorte na pedra instalada.',eT:'Forno de 46 L e micro-ondas de referência PMB38E. Conferir a etiqueta e a ventilação.',grille:'Abertura superior prevista entre 2.260 e 2.350 mm.'};
+const desc={led:'Seis perfis. Sem iluminação sob a geladeira.',D:'Gianduia de 15 mm. Perfil de LED apenas sobre as bancadas.',S:'Apoios do nicho superior.',B04:'Duas portas de 384 mm. P04 e P05 em painéis avulsos. Conferir a função de giro na central.',A04:'Duas portas de 426 mm. Frestas de 3 mm.',B02:'Quatro gavetas de 500 mm, com 12,5 mm de folga por lado. A divisória termina 32,5 mm antes da cuba de referência.',B01:'Canto reto com uma porta de 350,5 mm. Giro de 155° a conferir.',B03:'Três portas de 384 mm. Conferir o recorte e o apoio do cooktop na união com B04.',A01:'Canto com uma porta de 330,5 mm e giro de 155° a conferir.',A02:'Três portas de 426 × 729 mm. Fundo e interior em Branco TX.',A03:'Instalação a 1.600 mm do piso, alinhada à guarnição da janela J4.',T01:'Vão total de 830 mm. Vista de 30 mm somente contra a parede. Ventilação e etiqueta do micro-ondas pendentes.',T02:'Apoio da torre em quatro pés de 120 mm. Preservar o espaço de ventilação.',T03:'Duas portas sob a única grelha aparente.',G02:'Ponta junto à porta de correr em Gianduia. Conferir a troca da lateral M101 na lista do Cortecloud e as fitas da base e do tampo. Ver folha 23.',G01:'Lateral de 15 mm voltada ao cooktop.',N:'MDF de 15 mm com recuo de 10 mm em relação à moldura Gianduia.',M:'Enquadramento dos eletros e separadores internos da torre. Conferir com os manuais.',V:'Acabamento Gianduia Trama. Vista superior de 100 mm.',plinth:'São Gabriel escovado, altura de 120 mm.',fridge:'621 × 1.766 × 721. Acima e junto ao MDF ficam 100 mm. Lado livre com 114 mm. Conferir o condensador, que pode exigir 150 atrás.',top:'São Gabriel escovado. Face inferior a 880 mm e topo a 940 mm do piso.',wall:'Guarnição da janela a 1.600 mm do piso.',sink:'Cuba de referência de 680 × 380 mm. Conferir presilhas e sifão.',hob:'Equipamento ilustrativo. Conferir o recorte na pedra instalada.',eT:'Forno de 46 L e micro-ondas de referência PMB38E. Conferir a etiqueta e a ventilação.',grille:'Abertura superior prevista entre 2.260 e 2.350 mm.'};
 const short=k=>names[k]?k:k[0], titleFor=k=>names[short(k)]||k;
 const state={mode:'model',angle:'all',spin:false,explode:false,inside:false,measure:false,tags:false,solo:null,sel:null,step:0,photo:0,hidden:new Set(['hardware']),only:null,buildGroups:null};
 let scene,cam,controls,renderer,dirty=true,animation,fitH=4350,frame=0,last=0,grid,floor,canvas,ready=false;
@@ -52,7 +52,23 @@ function cyl(p,ma,x,y,z,r,h,ax='z'){
  let o=shape(p,round,ma,V(x+(ax==='x'?h/2:0),y+(ax==='y'?h/2:0),z+(ax==='z'?h/2:0)),new V3(r,h,r));
  if(ax==='x')o.rotation.z=-pi/2;if(ax==='y')o.rotation.x=-pi/2;return o
 }
+function plantsAndVases(){
+ const data=MODEL.shelfDecor, p=group('decor');
+ for (const [key,tone] of Object.entries(data.palette)) {
+  mats['n_'+key]=new T.MeshStandardMaterial({color:'#'+tone,roughness:key==='creme'?.4:.69,metalness:0,side:T.DoubleSide})
+ }
+ for (const item of data.sets) {
+  const obj=grp(p);obj.name=item.name;obj.userData.shelf=item.bay;
+  for(const [key,[points,triangles]] of Object.entries(item.objects)){
+   const geo=new T.BufferGeometry();
+   geo.setAttribute('position',new T.Float32BufferAttribute(points.flatMap(([x,y,z])=>[x,z,-y]),3));
+   geo.setIndex(triangles.flat());geo.computeVertexNormals();
+   shape(obj,geo,'n_'+key,new V3())
+  }
+ }
+}
 function surround(){
+ plantsAndVases();
  for(const [id,ma,t,a,[rz,rx]] of MODEL.extra){
  let p=group(id),o;
  if(t==='b'){o=box(p,a,ma);o.rotation.y=rz;o.rotation.x=rx;if(id==='wall'&&(a[0]===3560||a[1]===0))o.userData.sidewall=true}
@@ -115,6 +131,7 @@ function build(){
   let [_,axis,px,py,pz]=MODEL.knobs.find(([key,d,i,j,l])=>key===id&&i>=x-.01&&i<=u+.01&&j>=y-.01&&j<=v+.01&&l>=z&&l<=w);
   for(let [s,e,r,h] of [[0,16,3.75,12],[16,19,11,20]])box(piece,axis?[px-r,py-e,pz-h,px+r,py-s,pz+h]:[px+s,py-r,pz-h,px+e,py+r,pz+h],'steel')
  } else if(k==='white'&&band==='Gianduia'&&!/fundo|gaveta/.test(n)){
+  if(id==='G02'&&['base','tampo'].includes(n)) {box(piece,[u,y,z,u+.25,v,w],'g');box(piece,[x-.25,y,z,x,v,w],'g')}
   if(['T02','T03','B01','B02','A01','A03'].includes(id))box(piece,[u,y,z,u+.25,v,w],'g');else box(piece,[x,y-.25,z,u,y,w],'g');
  }
  }
@@ -125,7 +142,7 @@ function build(){
  grid=new T.GridHelper(12000,40,0xaca58f,0xaca58f);grid.material.transparent=true;grid.material.opacity=.065;grid.position.copy(V(1650,1650,-5));scene.add(grid)
 }
 
-const views={all:['Visão geral',43,16],sink:['Pia e janela',89,4],hob:['Bancada',2,5],tower:['Torre quente',79,6],draw:['Gaveteiro',68,23],upper:['Aéreos',43,3],feet:['Vista inferior',37,-53],above:['Vista superior',28,72]};
+const views={all:['Visão geral',43,16],sink:['Pia e janela',89,4],hob:['Bancada',2,5],tower:['Torre quente',79,6],draw:['Gaveteiro',68,23],upper:['Aéreos',43,3],shelves:['Nichos',42,6],feet:['Vista inferior',37,-53],above:['Vista superior',28,72]};
 const sides=['A03','T01','T02','T03','B02','M10','sink','eT','grille'];
 const pKey=k=>k;
 const has=(arr,k)=>arr?.some(i=>k===i||k.startsWith(i+'-')||i.length===1&&k.startsWith(i));
@@ -141,6 +158,7 @@ function visible(k){
  if(!st.buildGroups&&st.angle==='sink'&&['A02','A04','B03','B04','D02','led','G01','G02','fridge','hob','V01','V02','V03','V06','V21','V19','N15'].includes(k))return false;
  if(!st.buildGroups&&st.angle==='hob'&&(/^(T|M)/.test(k)||['eT','grille','V04','V05'].includes(k)))return false;
  if(!st.buildGroups&&st.angle==='draw'&&['top','sink','hob','decor'].includes(k))return false;
+ if(st.angle==='shelves'&&!st.buildGroups&&k==='wall')return false;
  if(!st.buildGroups&&st.angle==='upper'&&k==='wall')return false;
  if(st.buildGroups&&!has(st.buildGroups,k))return false;
  if(st.hidden.has('apps')&&['eT','fridge','hob'].includes(k))return false;
@@ -189,6 +207,7 @@ function fit(inst=false){
  if(!state.solo&&!state.buildGroups&&!state.explode){
   if(state.angle==='tower')ids=['T01','T02','T03','grille','eT','M10','V04'];
   if(state.angle==='draw')ids=['B02','sink'];
+  if(state.angle==='shelves')ids=['N','V'];
   if(state.angle==='upper')ids=['A01','A02','A03','A04','G02','T03','N'];
   if(state.angle==='sink')ids=['B02','A03','T02','T01','T03','V04','N01','N02','A01','B01','V07'];
   if(state.angle==='hob')ids=['A01','A02','A04','B01','B03','B04','G02','fridge','V12','V15','G01']
@@ -224,7 +243,8 @@ function setView(k,inst=false){
  if(state.mode==='model'&&k!=='feet')state.measure=false;
  if(state.mode==='model'){
  state.buildGroups=null;
- if(k==='feet'||k==='above')state.explode=false
+ if(k==='feet'||k==='above'||k==='shelves')state.explode=false;
+ if(k==='shelves'){state.hidden.delete('decor');state.hidden.delete('fin');state.inside=false;motions.forEach(o=>o.on=false)}
  if(k==='draw'){state.inside=false;motions.filter(o=>o.type==='drawer').forEach(o=>o.on=o.index===1)}
  }
  update();fit(inst)
@@ -277,11 +297,11 @@ function init(){
 }
 
 const steps=[
- ['Conferência do ambiente','all',null,8,'Confira a obra antes de separar as peças. As medidas do modelo estão em milímetros.',['Medir o vão da torre de 830 e o da geladeira de 835.','Conferir a face inferior do granito a 880 e o topo da janela J4 a 1.600.','Localizar água, esgoto, elétrica e pontos de fixação.'],'A R13 é um estudo. Validar as medidas no local antes de cortar ou instalar.'],
+ ['Conferência do ambiente','all',null,8,'Confira a obra antes de separar as peças. As medidas do modelo estão em milímetros.',['Medir o vão da torre de 830 e o da geladeira de 835.','Conferir a face inferior do granito a 880 e o topo da janela J4 a 1.600.','Localizar água, esgoto, elétrica e pontos de fixação.'],'A R15 é um estudo. Validar as medidas no local antes de cortar ou instalar.'],
  ['Bases e niveladores','feet',['B01','B02','B03','B04','T02'],11,'Veja as bases por baixo, sem piso nem rodapé. Considere quatro pés por módulo de piso.',['Separar 20 pés Häfele de 120 e conferir a flange e os parafusos.','Marcar os centros pela origem comum da folha 11 e conferir as divisórias.','Verificar nível, apoio do canto e estabilidade da torre.'],'Conferir o encontro de B03 e B04 a 1.786 do canto interno e o recorte do cooktop.'],
  ['Balcões e gaveteiro','all',['B','T02'],6,'B01 forma o canto. B02 recebe a cuba e quatro gavetas. B03 e B04 têm cinco portas de 384 sob o cooktop. Abra as gavetas para ver as caixas.',['Conferir esquadro entre B01, B02 e B03 e acesso ao sifão.','Verificar 32,5 entre divisória e cuba, incluindo as presilhas.','Conferir quatro pares de TTS 082 de 500, com 12,5 por lado.'],'O módulo mantém o cadastro de corrediça telescópica. Revisar a furação para roldanas antes de usinar.'],
  ['Torre quente','tower',['T','M','V05','eT'],5,'Confira os recortes com e sem os eletros em Camadas. A vista de 30 fica à esquerda, contra a parede.',['Conferir base T02, laterais e armário superior T03.','Validar o forno Philco 46 L e a etiqueta do micro-ondas.','Conferir a admissão de ar sob a base e a circulação até a grelha superior.'],'PMB38E é referência provisória. Falta definir o apoio do forno e a entrada de ar. A assistência precisa validar a torre antes do corte e do uso.'],
- ['Aéreos e geladeira','upper',['A','G','D','fridge'],3,'Identifique o canto A01, os módulos A02 a A04 e a lateral G01. G02 fica sobre a geladeira.',['Verificar a resistência dos pontos de fixação e a posição das instalações.','Conferir a linha de 1.600 sobre a janela e o alinhamento dos aéreos.','Conferir 100 acima, 100 no lado do MDF e 114 junto à porta de correr.'],'O guia pede pelo menos 100 de cada lado, acima e atrás. Se houver condensador externo, reservar 150 atrás.'],
+ ['Aéreos e geladeira','upper',['A','G','D','fridge'],3,'Identifique o canto A01, os módulos A02 a A04 e a lateral G01. No G02 conferir a lateral M101 e os retornos de fita Gianduia junto à porta de correr. Ver folha 23.',['Verificar a resistência dos pontos de fixação e a posição das instalações.','Conferir a linha de 1.600 sobre a janela e o alinhamento dos aéreos.','Conferir 100 acima, 100 no lado do MDF e 114 junto à porta de correr.'],'O guia pede pelo menos 100 de cada lado, acima e atrás. Se houver condensador externo, reservar 150 atrás.'],
  ['Nichos e vistas','upper',['A','G02','T03','N','S','V05','V06','V07','V08','V09','V10','V11','V12','V13','V14','V15','V16','V17','V18','V19','V20','V21'],4,'A moldura Gianduia acompanha a frente dos aéreos. O miolo amadeirado recua 10.',['Conferir as peças N01 a N15 e o sentido dos veios.','Alinhar a emenda da bancada com a divisória.','Conferir vista superior de 100 e fita amadeirada na borda do nicho.'],'Preservar o respiro da torre. O nicho tem uma divisória visível por parede.'],
  ['Portas e dobradiças','all',['A','B','T02','T03','G02'],9,'Os pontos em cobre indicam retas e os verdes, curvas. Abra as portas e aproxime para ver as marcações internas.',['Separar 34 retas e 10 curvas para as 22 portas comuns.','Testar caneco Ø35, aba de 48 e calço H2 de 32 a 37 da frente.','Conferir os afastamentos da folha 10 e testar os dois cantos em L.'],'O manual mostra 12 de profundidade e a ficha geral, 10,5. Testar em retalho de 15. Prever mais quatro de 155° nos cantos e validar os giros.'],
  ['Acabamento e revisão','all',null,21,'Reúna as partes do conjunto, observe em ambas as paredes e alterne as frentes abertas e fechadas.',['Conferir as juntas de 3 e os 28 puxadores verticais. Testar cada folha e cada gaveta separadamente.','Verificar a estabilidade, os respiros e o acesso à hidráulica.','Ajustar o rodapé de São Gabriel de 120 após o nivelamento.'],'Os movimentos 3D ilustram o projeto. A verificação de colisões e as liberações de montagem são presenciais.']
@@ -374,7 +394,7 @@ function isolate(id){
  if(id){state.angle='all';state.explode=false;state.tags=false;state.inside=false;motions.forEach(m=>m.on=false)}
  update();fit()
 }
-const saveKey='agora.m14.13.conferencia';let checks={};try{checks=JSON.parse(localStorage.getItem(saveKey)||'{}')}catch{}
+const saveKey='agora.m14.15.conferencia';let checks={};try{checks=JSON.parse(localStorage.getItem(saveKey)||'{}')}catch{}
 const ck=(i,j)=>i+'-'+j,done=i=>steps[i][5].every((t,j)=>checks[ck(i,j)]),total=steps.flatMap(s=>s[5]).length;
 function guide(scroll=false){
  let i=state.step,[t,v,g,page,copy,items,note]=steps[i],n=Object.values(checks).filter(Boolean).length,el=$('#guide');
@@ -383,7 +403,7 @@ function guide(scroll=false){
  let inv=ids.length?'<details><summary>Peças por módulo · mm</summary><p class="sm">Envoltórias antes dos recortes. Toque no código para isolar.</p>'+ids.map(k=>'<button class="link" data-isolate="'+k+'">'+k+' · '+titleFor(k)+'</button><table class="list">'+cabinet[k].filter(([n])=>!n.startsWith('puxador')).map(([n,b])=>'<tr><td>'+n.replaceAll('_',' ')+'</td><td>'+[0,1,2].map(a=>b[a+3]-b[a]).sort((a,b)=>b-a).map(mm).join(' × ')+'</td></tr>').join('')+'</table>').join('')+'</details>':'';
  el.innerHTML='<div class="rown"><div class="mini">Etapa 0'+(i+1)+' / 08</div><span class="sm" id="count">'+n+' de '+total+' conferências</span></div><div class="prog"><div style="width:'+n/total*100+'%"></div></div><h2>'+t+'</h2><p>'+copy+'</p><div class="rowbtn"><button data-step="'+(i-1)+'" '+(!i?'disabled':'')+'>'+icon('ChevronLeft')+'Anterior</button><button data-step="'+(i+1)+'" class="gold">'+(i===7?'Ver conjunto':'Próxima')+icon('ChevronRight')+'</button></div>'+
  items.map((s,j)=>'<label class="check"><input type="checkbox" data-check="'+ck(i,j)+'" '+(checks[ck(i,j)]?'checked':'')+'>'+s+'</label>').join('')+
- '<div class="callout">'+note+'</div><a class="link" target="_blank" rel="noopener" href="manual-r13.pdf#page='+page+'">'+icon('FileText')+'Consultar folha '+page+icon('ArrowUpRight')+'</a>'+table+inv+
+ '<div class="callout">'+note+'</div><a class="link" target="_blank" rel="noopener" href="manual-r15.pdf#page='+page+'">'+icon('FileText')+'Consultar folha '+page+icon('ArrowUpRight')+'</a>'+table+inv+
  '<div class="steps">'+steps.map((a,j)=>'<button class="'+(j===i?'on':'')+'" data-step="'+j+'"><b>0'+(j+1)+'</b>'+a[0]+'<span style="margin-left:auto" data-done="'+j+'">'+icon(done(j)?'CircleCheck':'ChevronRight')+'</span></button>').join('')+'</div><p class="sm">O progresso fica neste navegador. A lista serve para conferência da montagem.</p><button id="clean" class="link">Desmarcar todas</button>';
  if(scroll)el.scrollTop=0;
  el.querySelectorAll('[data-check]').forEach(box=>box.onchange=()=>{
@@ -391,7 +411,7 @@ function guide(scroll=false){
  try{localStorage.setItem(saveKey,JSON.stringify(checks))}catch{toast('Progresso mantido apenas enquanto esta página estiver aberta.')}
  let n=Object.values(checks).filter(Boolean).length;$('#count').textContent=n+' de '+total+' conferências';$('.prog div').style.width=n/total*100+'%';$('[data-done="'+i+'"]').innerHTML=icon(done(i)?'CircleCheck':'ChevronRight')
  });
- $('#clean').onclick=()=>{if(confirm('Desmarcar as conferências da cozinha R13 neste navegador?')){checks={};try{localStorage.removeItem(saveKey)}catch{}guide(true)}}
+ $('#clean').onclick=()=>{if(confirm('Desmarcar as conferências da cozinha R15 neste navegador?')){checks={};try{localStorage.removeItem(saveKey)}catch{}guide(true)}}
 }
 function resetState(){
  state.hidden=new Set(['hardware']);state.buildGroups=null;state.solo=null;state.spin=state.tags=state.explode=state.inside=state.measure=false;motions.forEach(m=>m.on=false);$('#details').hidden=true
@@ -452,14 +472,14 @@ function actions(k){
  if(k==='inside'||k==='explode'){motions.forEach(o=>o.on=false);if(k==='explode'){state.measure=false;state.inside=false}if(k==='inside')state.explode=false}
  update();if(k==='explode'||k==='inside'||k==='measure')fit()
 }
-const labels=['Cozinha em L','Torre e janela','Geladeira e bancada','Nichos superiores','Lateral da torre'];
+const labels=['Cozinha em L','Torre e janela','Geladeira e bancada','Nichos · vasos e plantas','Lateral da torre','G02 · Lateral sem a parede'];
 let scale=1,dx=0,dy=0,pts=new Map(),prevD;
 function setPhoto(){let f=$('#frame');dx=clamp(dx,-(scale-1)*f.clientWidth/2,(scale-1)*f.clientWidth/2);dy=clamp(dy,-(scale-1)*f.clientHeight/2,(scale-1)*f.clientHeight/2);$('#photo').style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+')'}
 function galleryZoom(v){scale=clamp(scale*v,1,6);setPhoto()}
 function showPhoto(n){
- state.photo=(n+labels.length)%labels.length;$('#photo').src='vista'+(state.photo+1)+'.webp?r=13';$('#photo').alt=labels[state.photo];
- $('h1').textContent=labels[state.photo];$('#sub').textContent='0'+(state.photo+1)+'  /  05';
- $('#film').innerHTML=labels.map((l,i)=>'<button aria-label="'+l+'" class="'+(state.photo===i?'on':'')+'" data-img="'+i+'"><img src="vista'+(i+1)+'.webp?r=13" alt=""></button>').join('');scale=1;dx=dy=0;setPhoto()
+ state.photo=(n+labels.length)%labels.length;$('#photo').src='vista'+(state.photo+1)+'.webp?r=15';$('#photo').alt=labels[state.photo];
+ $('h1').textContent=labels[state.photo];$('#sub').textContent='0'+(state.photo+1)+'  /  06';
+ $('#film').innerHTML=labels.map((l,i)=>'<button aria-label="'+l+'" class="'+(state.photo===i?'on':'')+'" data-img="'+i+'"><img src="vista'+(i+1)+'.webp?r=15" alt=""></button>').join('');scale=1;dx=dy=0;setPhoto()
 }
 function mode(m){
  if(!ready&&m!=='gallery'){toast('Este dispositivo não iniciou o 3D. Use o manual e as perspectivas.');return}
@@ -480,7 +500,7 @@ frameEl.onpointerup=frameEl.onpointercancel=e=>pts.delete(e.pointerId);
 frameEl.onwheel=e=>{e.preventDefault();galleryZoom(e.deltaY<0?1.15:1/1.15)};
 frameEl.ondblclick=()=>galleryZoom(scale>1?1/scale:2);
 $('#help').onclick=()=>{
- $('#modal section').innerHTML='<div class="mini">M14 · R13</div><h2>Explore a cozinha</h2><h3>Navegação</h3><p>Arraste com um dedo para girar. Use a pinça para ampliar e dois dedos para deslocar. No computador, use a roda e arraste com o botão direito para deslocar.</p><h3>Portas e peças</h3><p>Toque numa porta ou gaveta para abrir. Ative a identificação em Camadas ou toque na estrutura para ver as peças. Isole um módulo e use Explodir para separar os painéis.</p><h3>Montagem</h3><p>Confira as oito etapas e marque os itens no próprio navegador. O modelo exibe 166 peças montadas e quatro vistas brutas separadas no plano de corte. As caixas têm MDF de 15 mm e fundos pregados de 6 mm. Os giros das dobradiças e o afastamento entre peças são ilustrativos.</p><div class="callout">Revisão para conferência. Verifique os vãos na obra, a ventilação, as ferragens e as fixações antes de fabricar.</div>';
+ $('#modal section').innerHTML='<div class="mini">M14 · R15</div><h2>Explore a cozinha</h2><h3>Navegação</h3><p>Arraste com um dedo para girar. Use a pinça para ampliar e dois dedos para deslocar. No computador, use a roda e arraste com o botão direito para deslocar.</p><h3>Portas e peças</h3><p>Toque numa porta ou gaveta para abrir. Ative a identificação em Camadas ou toque na estrutura para ver as peças. Isole um módulo e use Explodir para separar os painéis.</p><h3>Montagem</h3><p>Confira as oito etapas e marque os itens no próprio navegador. O modelo exibe 166 peças montadas e quatro vistas brutas separadas no plano de corte. As caixas têm MDF de 15 mm e fundos pregados de 6 mm. Os giros das dobradiças e o afastamento entre peças são ilustrativos.</p><div class="callout">Revisão para conferência. Verifique os vãos na obra, a ventilação, as ferragens e as fixações antes de fabricar.</div>';
  $('#modal').showModal()
 };
 $('#modal .close').onclick=()=>$('#modal').close();
@@ -511,7 +531,7 @@ function route(){
  let [rootPage,section]=location.hash.slice(1).split('-');
  if(rootPage==='montagem'){state.step=clamp((parseInt(section)||1)-1,0,7);mode('build')}
  else if(rootPage==='imagens'){state.photo=clamp((parseInt(section)||1)-1,0,labels.length-1);mode('gallery')}
- else{mode('model');if(rootPage==='aberta')actions('doors')}
+ else{mode('model');if(rootPage==='aberta')actions('doors');if(rootPage==='nichos')setView('shelves',true)}
 }
 window.addEventListener('hashchange',route);
 try{init();route()}catch(e){console.error(e);ready=false;mode('gallery');toast('3D indisponível aqui. Perspectivas e manual disponíveis.')}
