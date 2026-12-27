@@ -21,3 +21,5 @@ dialog{width:480px;max-width:92%;max-height:85%;padding:30px;border:1px solid va
 
 @media(max-width:384px) and (orientation:portrait){.heading{left:13px}h1{font-size:clamp(21px,7vw,27px)}.sub{font-size:10px}#cam{font-size:11px;max-width:40vw;gap:5px;padding:0 7px}#cam svg:first-child{display:none}#views{right:11px}.foot{font-size:9px;bottom:12px}#dock button{font-size:9px}.kicker{font-size:8px}nav svg{width:14px}nav button{font-size:12px}.tools button{width:29px}.brand i{width:29px;height:29px}.brand{gap:7px}.tools{gap:5px}}
 @media(max-width:870px) and (min-height:571px){.build #layerMenu{max-height:27dvh}.build:not(.full) #cameraMenu{max-height:30dvh}}
+
+@media(max-width:600px){#film{gap:5px}#film button{width:min(17vw,66px)}}

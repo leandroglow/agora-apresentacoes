@@ -9,7 +9,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <title>Cozinha em L · M14 | Ágora Construtora</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' fill='%23101411'/%3E%3Ctext x='10' y='46' font-family='serif' font-size='45' fill='%23ddc484'%3EÁ%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="cozinha.css">
+<link rel="stylesheet" href="cozinha.css?r=13">
 </head>
 <body>
 <header>
@@ -17,13 +17,13 @@
  <nav aria-label="Modos">
   <button data-mode="model"><i data-i="Box"></i>Modelo 3D</button><button data-mode="build"><i data-i="Hammer"></i>Montagem</button><button data-mode="gallery"><i data-i="Images"></i>Imagens</button>
  </nav>
- <div class="tools"><button id="help" aria-label="Ajuda" title="Como usar"><i data-i="CircleHelp"></i></button><a href="manual-r07.pdf" class="manual" target="_blank" rel="noopener" title="Abrir manual em PDF"><i data-i="BookOpen"></i>Manual <span>PDF</span></a></div>
+ <div class="tools"><button id="help" aria-label="Ajuda" title="Como usar"><i data-i="CircleHelp"></i></button><a href="manual-r13.pdf" class="manual" target="_blank" rel="noopener" title="Abrir manual em PDF"><i data-i="BookOpen"></i>Manual <span>PDF</span></a></div>
 </header>
 <main>
  <section id="stage" aria-label="Área interativa">
   <div id="view"><div id="loading">Carregando a cozinha…</div></div>
   <div id="gallery" hidden><div id="frame"><img alt="Perspectiva da cozinha" id="photo" draggable="false"></div><button data-slide="-1" aria-label="Imagem anterior"><i data-i="ChevronLeft"></i></button><button data-slide="1" aria-label="Próxima imagem"><i data-i="ChevronRight"></i></button><div id="film"></div></div>
-  <div class="heading"><div class="kicker">SALTO &nbsp; / &nbsp; M14 <b></b> R07</div><h1>Cozinha em L</h1><div class="sub" id="sub">Marcenaria sob medida</div></div>
+  <div class="heading"><div class="kicker">SALTO &nbsp; / &nbsp; M14 <b></b> R13</div><h1>Cozinha em L</h1><div class="sub" id="sub">Marcenaria sob medida</div></div>
   <div id="views" class="pop"><button id="cam" class="glass" aria-expanded="false"><i data-i="View"></i><span>Visão geral</span><i data-i="ChevronDown"></i></button><div class="menu" id="cameraMenu" hidden></div></div>
   <div id="labels"></div>
   <div id="rail" class="glass">
@@ -54,7 +54,7 @@
 <div role="status" id="msg" hidden></div>
 <noscript>Ative o JavaScript para ver o modelo ou abra o manual em PDF.</noscript>
 <script src="base.js"></script>
-<script src="model.js"></script>
-<script src="app.js"></script>
+<script src="model.js?r=13"></script>
+<script src="app.js?r=13"></script>
 </body>
 </html>
