@@ -25,3 +25,4 @@ dialog{width:480px;max-width:92%;max-height:85%;padding:30px;border:1px solid va
 @media(max-width:600px){#film{gap:4px}#film button{width:min(14vw,62px)}}
 
 @media(max-width:600px){#film{gap:5px}#film button{width:min(14vw,62px)}}
+#modal .outlined{display:flex;align-items:center;gap:10px;margin:7px 0;width:100%;justify-content:flex-start}

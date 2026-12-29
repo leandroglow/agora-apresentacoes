@@ -508,6 +508,11 @@ frameEl.onpointermove=e=>{
 frameEl.onpointerup=frameEl.onpointercancel=e=>pts.delete(e.pointerId);
 frameEl.onwheel=e=>{e.preventDefault();galleryZoom(e.deltaY<0?1.15:1/1.15)};
 frameEl.ondblclick=()=>galleryZoom(scale>1?1/scale:2);
+$('#docs').onclick=e=>{
+ e.preventDefault();
+ $('#modal section').innerHTML='<div class="mini">011 &nbsp; / &nbsp; SMART CITY SALTO &nbsp; / &nbsp; M14 · R16</div><h2>Cadernos em PDF</h2><a class="outlined" target="_blank" rel="noopener" href="manual-r16.pdf">'+icon('Images')+'Apresentação · 24 páginas</a><a class="outlined" target="_blank" rel="noopener" href="tecnico-r16.pdf">'+icon('Ruler')+'Montagem · 13 pranchas</a><p>Veja o resumo das chapas na página 7 da apresentação. Para conferir cotas e ferragens, abra o caderno técnico de montagem.</p>';
+ $('#modal').showModal()
+};
 $('#help').onclick=()=>{
  $('#modal section').innerHTML='<div class="mini">M14 · R16</div><h2>Explore a cozinha</h2><h3>Navegação</h3><p>Arraste com um dedo para girar. Use a pinça para ampliar e dois dedos para deslocar. No computador, use a roda e arraste com o botão direito para deslocar.</p><h3>Portas e peças</h3><p>Toque numa porta ou gaveta para abrir. Ative a identificação em Camadas ou toque na estrutura para ver as peças. Isole um módulo e use Explodir para separar os painéis.</p><h3>Montagem</h3><p>Confira as oito etapas e marque os itens no próprio navegador. O modelo exibe 166 peças montadas e quatro vistas brutas separadas no plano de corte. As caixas têm MDF de 15 mm e fundos pregados de 6 mm. Os giros das dobradiças e o afastamento entre peças são ilustrativos.</p><div class="callout">Revisão para conferência. Verifique os vãos na obra, a ventilação, as ferragens e as fixações antes de fabricar.</div>';
  $('#modal').showModal()
