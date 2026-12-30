@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101210">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Closet Evidências</title>
+<meta property="og:title" content="Closet Evidências">
+<meta property="og:type" content="website">
+<meta name="twitter:title" content="Closet Evidências">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' fill='%23101411'/%3E%3Ctext x='10' y='46' font-family='serif' font-size='45' fill='%23ddc484'%3EÁ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="cozinha.css">
+<meta name="description" content="Closet da suíte master com vidro Reflecta champanhe e iluminação interna. Explore o 3D, as imagens e os dois cadernos.">
+</head>
+<body>
+<header>
+ <div class="brand"><i>Á</i><div>ÁGORA<small>CONSTRUTORA</small></div></div>
+ <nav aria-label="Modos">
+  <button data-mode="model"><i data-i="Box"></i>Modelo 3D</button><button data-mode="build"><i data-i="Hammer"></i>Montagem</button><button data-mode="gallery"><i data-i="Images"></i>Imagens</button>
+ </nav>
+ <div class="tools"><button id="help" aria-label="Ajuda" title="Como usar"><i data-i="CircleHelp"></i></button><a aria-haspopup="dialog" id="docs" href="apresentacao.pdf" class="manual" target="_blank" rel="noopener" title="Apresentação e caderno técnico"><i data-i="BookOpen"></i>PDFs</a></div>
+</header>
+<main>
+ <section id="stage" aria-label="Área interativa">
+  <div id="view"><div id="loading">Carregando o closet…</div></div>
+  <div id="gallery" hidden><div id="frame"><img alt="Perspectiva do closet" id="photo" draggable="false"></div><button data-slide="-1" aria-label="Imagem anterior"><i data-i="ChevronLeft"></i></button><button data-slide="1" aria-label="Próxima imagem"><i data-i="ChevronRight"></i></button><div id="film"></div></div>
+  <div class="heading"><div class="kicker">EVIDÊNCIAS &nbsp; / &nbsp; SUÍTE MASTER <b></b> R02</div><h1>Closet master</h1><div class="sub" id="sub">3,18 × 2,38 m · Cinza Fóssil e champanhe</div></div>
+  <div id="views" class="pop"><button id="cam" class="glass" aria-expanded="false"><i data-i="View"></i><span>Visão geral</span><i data-i="ChevronDown"></i></button><div class="menu" id="cameraMenu" hidden></div></div>
+  <div id="labels"></div>
+  <div id="rail" class="glass">
+   <button data-action="light" aria-label="Iluminação interna" title="Iluminação interna"><i data-i="Sun"></i></button>
+   <button data-action="reset" aria-label="Vista inicial" title="Vista inicial"><i data-i="RotateCcw"></i></button>
+   <button data-action="zoom" aria-label="Aproximar" title="Aproximar"><i data-i="Plus"></i></button>
+   <button data-action="out" aria-label="Afastar" title="Afastar"><i data-i="Minus"></i></button>
+   <button data-action="spin" aria-label="Giro automático" title="Giro automático"><i data-i="Rotate3d"></i></button>
+   <button data-action="full" aria-label="Tela cheia" title="Tela cheia"><i data-i="Maximize"></i></button>
+  </div>
+  <div id="details" hidden></div>
+  <div id="bottom">
+   <div id="focusbar" hidden></div>
+   <div id="dock" class="glass">
+    <button data-action="doors"><i data-i="DoorOpen"></i>Portas</button>
+    <button data-action="drawer"><i data-i="Rows3"></i>Gavetas</button>
+    <button data-action="inside"><i data-i="PanelsTopLeft"></i>Interior</button>
+    <button data-action="explode"><i data-i="Expand"></i><span>Explodir</span></button>
+    <button data-action="measure"><i data-i="Ruler"></i>Medidas</button>
+    <button data-action="layers"><i data-i="Layers"></i>Camadas</button>
+   </div>
+   <div id="layerMenu" class="menu" hidden></div>
+  </div>
+  <div class="foot"><span>008 &nbsp; / &nbsp; EVIDÊNCIAS</span><span id="hint">Arraste para girar · Use a roda para ampliar · Clique nas portas para abrir</span><span class="warn">Conferir em obra</span></div>
+ </section>
+ <aside hidden id="guide"></aside>
+</main>
+<dialog id="modal"><button class="close" aria-label="Fechar"><i data-i="X"></i></button><section></section></dialog>
+<div role="status" id="msg" hidden></div>
+<noscript>Ative o JavaScript para ver o modelo ou abra o manual em PDF.</noscript>
+<script src="base.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
