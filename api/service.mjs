@@ -1,5 +1,6 @@
 // Preserve public URLs while grouping lightweight endpoints into one function.
 const handlers = {
+  'faz-tudo': () => import('./_lib/routes/faz-tudo.mjs'),
   'purchase-requests': () => import('./_lib/routes/purchase-requests.mjs'),
   'client-portal': () => import('./_lib/routes/client-portal.mjs'),
   'operations': () => import('./_lib/routes/operations.mjs'),
