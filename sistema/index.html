@@ -511,7 +511,7 @@ select.rel-filter-input{min-width:160px;cursor:pointer}
       <button type="button" class="organizacao-card" id="card-catalogos-ia"><span class="organizacao-symbol" aria-hidden="true">✦</span><span class="organizacao-card-title">Catálogo de IA</span><span class="organizacao-card-arrow" aria-hidden="true">→</span></button>
       <button type="button" class="organizacao-card" id="card-estrutura-ia"><span class="organizacao-symbol" aria-hidden="true">◎</span><span class="organizacao-card-title">Agentes IA</span><span class="organizacao-card-arrow" aria-hidden="true">→</span></button>
       <button type="button" class="organizacao-card" id="card-inventario" hidden><span class="organizacao-symbol" aria-hidden="true">▤</span><span class="organizacao-card-title">Inventário</span><span class="organizacao-card-arrow" aria-hidden="true">→</span></button>
-      <button type="button" class="organizacao-card" id="card-faz-tudo" hidden><span class="organizacao-symbol" aria-hidden="true">⚒</span><span class="organizacao-card-title">Caixa do Faz Tudo</span><span class="organizacao-card-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="organizacao-card" id="card-faz-tudo" hidden><span class="organizacao-symbol" aria-hidden="true">⚒</span><span class="organizacao-card-title">Faz Tudo</span><span class="organizacao-card-arrow" aria-hidden="true">→</span></button>
       <button type="button" class="organizacao-card" id="card-organizacao-despesas"><span class="organizacao-symbol" aria-hidden="true">▣</span><span class="organizacao-card-title">Despesas</span><span class="organizacao-card-arrow" aria-hidden="true">→</span></button>
     </div>
   </section>
@@ -1265,7 +1265,7 @@ document.getElementById('card-organizacao').addEventListener('click',()=>abrirSe
 document.getElementById('card-catalogos-ia').addEventListener('click',()=>abrirSecao('assistente'));
 document.getElementById('card-estrutura-ia').addEventListener('click',()=>abrirSecao('estrutura-ia'));
 document.getElementById('card-organizacao-despesas').addEventListener('click',()=>abrirSecao('despesas'));document.getElementById('card-inventario').addEventListener('click',()=>window.open('https://apresentacoes.agoracons.com.br/inventario/','_blank','noopener,noreferrer'));
-document.getElementById('card-faz-tudo').addEventListener('click',()=>window.open('/caixa-faz-tudo/','_blank','noopener,noreferrer'));
+document.getElementById('card-faz-tudo').addEventListener('click',()=>window.open('/faz-tudo/','_blank','noopener,noreferrer'));
 document.getElementById('card-compras').addEventListener('click',()=>{location.href='/compras/'});
 document.getElementById('btn-voltar-hub').addEventListener('click',()=>{
   // Para o iframe 360 ao sair
