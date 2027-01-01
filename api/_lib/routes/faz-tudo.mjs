@@ -58,7 +58,25 @@ function apply(state,patch,week){
   }
   return changed?'write':'done';
 }
+// Allowlist only. Never forward the Drive document, notes, item IDs or weekly records.
+function publicCatalog({state}){
+  return {items:state.items.map(({id,g,name,unit,goal,bat})=>{
+    const key=state.photoKeys?.[id];
+    const photo=typeof key==='string'&&/^[a-f0-9]{24}$/.test(key)?key:null;
+    return {g,name,unit,quantity:goal,bat,photo};
+  })};
+}
 export function createHandler({store,authorize,clock=()=>new Date()}={}){
+  let pending;
+  async function catalog(){
+    // Concurrent visitors share only a sanitized result, never a private response.
+    if(!pending){
+      const db=store||new DriveInventoryStore({fileId:FILE});
+      pending=db.get().then(({envelope})=>publicCatalog(checkEnvelope(envelope)))
+        .finally(()=>{pending=undefined});
+    }
+    return pending;
+  }
   return async function fazTudo(req,res){
     res.setHeader('Cache-Control','private, no-store');
     res.setHeader('Vary','Origin');
@@ -68,6 +86,13 @@ export function createHandler({store,authorize,clock=()=>new Date()}={}){
     res.setHeader('Access-Control-Allow-Headers','Content-Type, Authorization');
     if(req.method==='OPTIONS')return res.status(204).end();
     if(!['PUT','GET'].includes(req.method))return res.status(405).json({code:'method'});
+    const query=new URL(req.url||'/','https://agora.local').searchParams;
+    if(query.has('view')){
+      if(query.get('view')!=='catalogo'||query.getAll('view').length!==1)return res.status(400).json({code:'view'});
+      if(req.method!=='GET')return res.status(405).json({code:'method'});
+      try{return res.status(200).json(await catalog())}
+      catch{return res.status(503).json({code:'catalog-unavailable'})}
+    }
     const auth=authorize||(await import('../auth.mjs')).requireInventoryAuth;
     if(!await auth(req,res))return;
     try{

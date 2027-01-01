@@ -7,9 +7,9 @@ const row=(id,v=1)=>({item:{...item(id),have:v},ok:null,bat:null});
 const change=(id,value)=>({id,from:row(id),to:row(id,value)});
 const clock=()=>new Date('2026-12-31T12:00:00Z');
 const week=currentWeek(clock());
-function make(){
+function make(extra={}){
  let writes=0,reads=0,tag=0,bump=false;
- let envelope={format:'faz-tudo-v1',state:{items:[item('a'),item('b')],weeks:{},time:10},revision:1};
+ let envelope={format:'faz-tudo-v1',state:{items:[item('a'),item('b')],weeks:{},time:10,...extra},revision:1};
  const store={async get(){reads++;return {envelope:structuredClone(envelope),etag:String(tag)}},async put(n,etag){
    if(bump){bump=false;tag++;return{conflict:true}}
    assert.equal(etag,String(tag));writes++;tag++;envelope=structuredClone(n);return {};
@@ -22,6 +22,42 @@ function make(){
    return res;
  },get counts(){return [reads,writes]},set race(v){bump=v}};
 }
+const url='/api/faz-tudo?view=catalogo';
+test('public catalog projects the target, images and battery equipment only',async()=>{
+ const photo='0123456789abcdef01234567';
+ const s=make({items:[{...item('a'),bat:true,note:'private',have:555},{...item('b'),goal:null}],
+   weeks:{[week]:{bat:{a:'Recarregar'},ok:{a:{name:'private'}}}},photoKeys:{a:photo,b:'private.jpg'}});
+ for(const test of [false,true]){
+   const r=await s.run(null,{url,test});
+   assert.equal(r.code,200);
+   assert.deepEqual(r.data,{items:[
+     {name:'Amostra',g:'Ferramentas',unit:'un',bat:true,quantity:2,photo},
+     {name:'Amostra',g:'Ferramentas',unit:'un',bat:false,quantity:null,photo:null}
+   ]});
+ }
+ assert.equal((await s.run(null,{test:false})).code,401);
+ assert.equal((await s.run()).data.state.items[0].have,555);
+});
+test('no public writes, ambiguous views, private fallback, or unauthorized private reads',async()=>{
+ const s=make();
+ assert.equal((await s.run([change('a',2)],{url,test:false})).code,405);
+ assert.equal((await s.run([change('a',2)],{test:false})).code,401);
+ assert.equal((await s.run(null,{url:url+'&view=private',test:false})).code,400);
+ assert.equal((await s.run(null,{url,headers:{origin:'https://other.local'},test:false})).code,403);
+ assert.deepEqual(s.counts,[0,0]);
+ const broken=make({items:[{name:'private'}]});
+ const r=await broken.run(null,{url,test:false});
+ assert.equal(r.code,503);assert.deepEqual(r.data,{code:'catalog-unavailable'});
+});
+test('published quantity follows saved goals without exposing stock',async()=>{
+ const s=make();
+ const before=await s.run(null,{url,test:false});
+ const c=change('a',400);c.to.item.goal=5;
+ assert.equal((await s.run([c])).code,200);
+ const after=await s.run(null,{url,test:false});
+ assert.equal(before.data.items[0].quantity,2);assert.equal(after.data.items[0].quantity,5);
+ before.data.items[0].quantity=5;assert.deepEqual(before.data,after.data);
+});
 test('Monday in Brasilia, independently of server timezone',()=>{
  assert.equal(currentWeek(new Date('2027-01-04T02:59:00Z')),'2026-12-28');assert.equal(currentWeek(new Date('2027-01-04T03:00:00Z')),'2027-01-04');
 });
