@@ -3,7 +3,7 @@ import {DriveInventoryStore} from '../inventory-store.mjs';
 
 const FILE='1ME1TPOZEa8s48OWBgK5zs-L_FPJbRPFR';
 const ORIGIN='https://apresentacoes.agoracons.com.br';
-const groups=['Ferramentas','Acessórios e limpeza','Hidráulica','Água fria · 25 mm','Aquatherm · 22 mm','Elétrica','Automação','Proteção'];
+const groups=['Ferramentas','Parafusos e fixadores','Acessórios e limpeza','Hidráulica','Água fria · 25 mm','Aquatherm · 22 mm','Elétrica','Automação','Proteção'];
 const levels=['A verificar','Recarregar','Carregando','Pronta','Trocar pilhas','Revisar'];
 const plain=a=>a && typeof a==='object' && !Array.isArray(a);
 const exact=(a,fields)=>plain(a)&&Object.keys(a).length===fields.length&&fields.every(f=>Object.hasOwn(a,f));

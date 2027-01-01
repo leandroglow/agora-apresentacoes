@@ -86,3 +86,15 @@ test('a new item, battery and check are retained after readback and removal',asy
  assert.equal((await s.run([{id:'battery1',from:b,to:blank}])).code,200);
  assert.equal((await s.run()).data.state.items.length,2);
 });
+
+test('hardware group accepts counts; catalog shows only its target',async()=>{
+ const part={...item('plug'),g:'Parafusos e fixadores',name:'Bucha de expansão',goal:50,have:null};
+ const s=make({items:[part]});
+ const from={item:part,ok:null,bat:null};
+ const to={...from,item:{...part,have:11}};
+ const saved=await s.run([{id:part.id,from,to}]);
+ assert.equal(saved.code,200);
+ const result=await s.run(null,{url,test:false});
+ assert.equal(result.code,200);
+ assert.deepEqual(result.data.items,[{g:part.g,name:part.name,unit:'un',quantity:50,bat:false,photo:null}]);
+});
