@@ -540,7 +540,52 @@ h1{font-size:27pt;margin:4px 0}.grid:not(.bat){grid-template-columns:1fr 62px 58
 @media screen and (max-width:760px){.tools{gap:4px}.tools #cloud{min-width:76px;width:auto;padding:0 7px;gap:4px;font-size:11px}.tools #cloud svg{width:16px}}
 @media screen and (max-width:535px){.brand>span{display:none}.brand svg{width:30px}.tools{gap:3px}.tools #cloud{min-width:72px;padding-inline:5px}.tools .plain{width:32px;min-width:29px}.tools #new{padding-inline:9px;margin:0}h1{font-size:clamp(42px,12vw,58px);margin:12px 0 15px}.track{width:50%}}
 @media screen and (max-width:365px){.tools #cloud svg{display:none}.tools #cloud{min-width:55px;font-size:10px}.tools{gap:1px}.tools #new{padding-inline:5px}.tools .plain{width:29px}.brand svg{width:27px}h1{font-size:38px}}
-@media print{h1 b{display:inline}}</style>
+@media print{h1 b{display:inline}}/* Fotos de catálogo */
+@media screen{
+  .name > div:last-child{min-width:0}
+  .name .thumb{position:relative;display:grid;place-items:center;flex:0 0 auto;width:76px;height:76px;min-height:0;overflow:hidden;padding:5px;background:#fff;border:1px solid #dfe2e5;border-radius:13px;box-shadow:0 1px 2px #121a2310}
+  button.thumb.photo{cursor:zoom-in;transition:box-shadow .16s,border-color .16s}
+  .photo img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;transition:transform .16s ease-out}
+  .photo .magnify{display:grid;place-items:center;position:absolute;bottom:1px;right:1px;width:20px;height:20px;background:#fffffff2;border-radius:10px;color:#394148;box-shadow:0 0 0 1px #1111}
+  .photo .magnify svg{width:14px;height:14px}
+  .name .photo:is(:hover,:focus-visible){box-shadow:0 0 0 3px #ff940028;border-color:#f58d00;background:#fff}
+  .photo:is(:hover,:focus-visible) .magnify{color:#191919;background:var(--orange)}
+  .photo:is(:hover,:focus-visible) img{transform:scale(1.04)}
+  .photo:focus-visible,#photoView button:focus-visible{outline:3px solid #ba5800;outline-offset:3px}
+  .photo .missing{display:none}.photo.failed .missing{display:block}.photo.failed img{display:none}
+  html:has(#photoView[open]){overflow:hidden}
+  #photoView{padding:0;width:min(94vw,630px);max-width:none;background:#fff;max-height:93vh;max-height:93dvh;overscroll-behavior:contain;border-radius:20px;box-shadow:0 24px 110px #0e101377}
+  #photoView[open]{display:flex;flex-direction:column}
+  #photoView::backdrop{background:#090b0ed4;backdrop-filter:blur(5px)}
+  #photoView .picHead,#photoView .picFoot{display:flex;gap:12px;align-items:center;padding:14px 19px;justify-content:space-between;flex:0 0 auto}
+  #photoView .picHead{padding-bottom:9px}
+  .picLabel{display:flex;align-items:center;gap:9px;font-weight:750;letter-spacing:.09em;font-size:11px;text-transform:uppercase;color:#393f46}
+  .picLabel:before{content:"";height:16px;width:4px;border-radius:4px;background:var(--orange)}
+  #photoView button{border-radius:12px;display:grid;place-items:center;padding:0;width:44px;height:44px;flex:none}
+  #photoView .picClose{background:#181a1c;border-color:#181a1c;color:white}
+  #photoView .picClose:hover{color:var(--orange)}
+  .picFoot{border-top:1px solid var(--line);background:#fafafa}
+  .picFoot .caption{text-align:center;min-width:0}
+  #photoTitle{font:700 17px/1.32 var(--font);text-transform:none;letter-spacing:-.02em;overflow-wrap:anywhere;max-height:16vh;overflow:auto;margin:0}
+  #photoMeta{font-size:12px;color:#626870;line-height:1.5;display:block;margin-top:4px}
+  #photoView .picStage{position:relative;min-height:110px;min-width:0;padding:0 clamp(10px,3vw,24px) 16px;display:flex;flex:1 1 auto;overflow:hidden}
+  #photoView .picPan{overflow:auto;overscroll-behavior:contain;flex:1;max-height:61vh;max-height:61dvh;border-radius:12px;outline-offset:-3px}
+  #photoView .picCanvas{display:flex;align-items:center;justify-content:center;height:min(61vh,540px);height:min(61dvh,540px);max-height:100%;width:100%;cursor:zoom-in}
+  #photoView .picPan.big .picCanvas{width:200%;height:200%;max-height:none;cursor:zoom-out}
+  #photoBig{display:block;width:100%;height:100%;object-fit:contain}
+  #photoView .toggleZoom{position:absolute;right:20px;bottom:21px;box-shadow:0 2px 8px #16181c16;background:#fffffff0;color:#18191a}
+  #photoView .toggleZoom[aria-pressed=true],#photoView .toggleZoom:hover{background:var(--orange);border-color:var(--orange)}
+  #photoView .picArrow:not(:disabled):hover{background:#fff1d8;border-color:#ffad39}
+  #photoView .picArrow .ic{width:21px;height:21px}
+  #photoError{position:absolute;inset:0 30px;display:grid;place-content:center;text-align:center;font-size:14px;color:#575e66}
+}
+@media screen and (max-width:1100px){.name .thumb{width:66px;height:66px}}
+@media screen and (min-width:761px) and (max-width:920px){.name .thumb{width:54px;height:54px;padding:3px}.grid:not(.bat){grid-template-columns:minmax(0,1fr) 65px 110px 94px 98px 30px}.name .photo .magnify{width:16px;height:16px}}
+@media screen and (max-width:760px){.name .thumb{width:72px;height:72px}#photoView .picHead,#photoView .picFoot{padding:12px;gap:8px}#photoTitle{font-size:15px}#photoView .picCanvas{height:min(84vw,54dvh)}#photoView .toggleZoom{right:12px;bottom:16px}}
+@media screen and (max-width:365px){.name .thumb{width:60px;height:60px} .name{gap:8px}}
+@media screen and (max-height:480px){#photoView .picHead,#photoView .picFoot{padding:6px 12px}#photoView .picStage{padding-bottom:4px}#photoView .picCanvas{height:42dvh}#photoView .toggleZoom{bottom:8px}#photoTitle{font-size:14px}}
+
+</style>
 </head><body>
 <header><div class="wrap top">
 <div class="brand"><svg width="44" height="46" viewBox="0 0 46 48" aria-hidden="true"><path fill="#161719" d="M22 0l22 11v24L22 48 0 36V12z"/><path fill="#ff9400" d="M4 14 22 4l8 4-15 16-1 10-10-5zM40 16v17L22 44l-7-4 14-13 6-13z"/><path fill="#fff" d="M9 35l11-13a9 9 0 0111-11l-6 6 1 4 4 1 6-6q3 11-10 12L13 39z"/></svg><span>FAZ<span>TUDO</span></span></div>
@@ -664,13 +709,33 @@ h1{font-size:27pt;margin:4px 0}.grid:not(.bat){grid-template-columns:1fr 62px 58
 <div class="foot"><button class="plain" id="del" type="button" title="Excluir item" aria-label="Excluir item"><i data-i="trash"></i></button><button type="button" data-close>Cancelar</button><button class="primary" type="submit"><i data-i="check"></i>Salvar</button></div>
 </form></dialog>
 <dialog id="panel"><div class="head"><h2 id="title"></h2><button class="square" data-close aria-label="Fechar"><i data-i="close"></i></button></div><div id="body"></div></dialog>
+<dialog id="photoView" aria-labelledby="photoTitle" aria-describedby="photoMeta">
+  <div class="picHead">
+    <span class="picLabel">Foto de referência</span>
+    <button class="picClose" type="button" autofocus aria-label="Fechar foto" title="Fechar (Esc)" data-close><i data-i="close"></i></button>
+  </div>
+  <div class="picStage">
+    <div id="photoPan" class="picPan" tabindex="0" aria-label="Visualização da foto">
+      <div class="picCanvas"><img id="photoBig" alt="" draggable="false"></div>
+    </div>
+    <span id="photoError" hidden>Não foi possível abrir a foto. Verifique a conexão e tente novamente.</span>
+    <button id="zoomPhoto" class="toggleZoom" type="button" aria-pressed="false" aria-label="Ampliar detalhe" title="Ampliar detalhe"></button>
+  </div>
+  <div class="picFoot">
+    <button type="button" id="prevPhoto" class="picArrow" title="Foto anterior" aria-label="Foto anterior"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div class="caption" aria-live="polite" aria-atomic="true"><h2 id="photoTitle"></h2><span id="photoMeta"></span></div>
+    <button type="button" id="nextPhoto" class="picArrow" title="Próxima foto" aria-label="Próxima foto"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+<script type="application/json" id="photos">{}</script>
+
 <script type="application/json" id="seed">null</script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),key='agora-faztudo-v1-'+location.pathname;
 const cloud=window.parent!==window&&location.href==='about:srcdoc'?parent.fazTudo:null;
 let view=0,index=-1,state=cloud?structuredClone(cloud.data.state):JSON.parse($('seed').textContent);
 if(!state){location.replace('/faz-tudo/');throw Error('Abra o Faz Tudo pelo Login')}
-if(!cloud){try{const v=JSON.parse(localStorage.getItem(key));if(v?.time>state.time)state=v}catch{}}
+if(!cloud){try{const v=JSON.parse(localStorage.getItem(key));if(v?.time>state.time)state={...v,photoKeys:{...v.photoKeys,...state.photoKeys}}}catch{}}
 const groups=['Ferramentas','Acessórios e limpeza','Hidráulica','Água fria · 25 mm','Aquatherm · 22 mm','Elétrica','Automação','Proteção'],items=state.items;
 function monday(d=new Date){d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 let wk=cloud?.data.week||monday();function week(){return state.weeks[wk]??={ok:{},bat:{}}}
@@ -719,7 +784,89 @@ brace:'<path d="M4 13l31-6 6 23-32 7Z" fill="#424449"/><path d="M7 16l25-5 4 15-
 pipe:'<path d="M6 6h15v16h16v15H20Q6 37 6 23Z" fill="#aaaeb2"/><path d="M4 4h19v8H4Zm26 16h9v19h-9Z" fill="#ff9d15"/><path d="M10 16q-1 16 15 16" stroke="#eee" fill="none"/>'
 };
 const gIcons=['wrench','spray','water','pipe','pipe','bolt','auto','shield'];
+const bank=JSON.parse($('photos').textContent),photoRoot='https://apresentacoes.agoracons.com.br/faz-tudo/fotos/';
+const refs=state.photoKeys||{};
+function photoKey(x){
+  const key=refs[x.id];return typeof key==='string'&&/^[0-9a-f]{24}$/.test(key)?key:'';
+}
+function photoPath(key,small=false){
+  return bank[key]?'data:image/webp;base64,'+bank[key]:photoRoot+key+(small?'-p':'')+'.webp';
+}
+function lens(plus){
+  return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M15.5 15.5 22 22M6.8 10h6.4'+(plus?'M10 6.8v6.4':'')+'"/></svg>'
+}
 function thumb(x){
+  const k=photoKey(x);
+  if(!k)return oldThumb(x);
+  return '<button type="button" data-op="photo" class="thumb photo" aria-haspopup="dialog" title="Ampliar foto" aria-label="Ampliar foto de '+esc(x.name)+'"><img loading="lazy" decoding="async" alt="" src="'+photoPath(k,true)+'"><span class="missing">'+ico(gIcons[groups.indexOf(x.g)])+'</span><span class="magnify">'+lens(true)+'</span></button>';
+}
+$('list').addEventListener('error',e=>{
+ const el=e.target;if(el.tagName!=='IMG')return;
+ if(!el.dataset.retry&&el.src.endsWith('-p.webp')){el.dataset.retry='1';el.src=el.src.replace('-p.webp','.webp');return}
+ el.closest('.photo')?.classList.add('failed');
+},true);
+const viewer=$('photoView'),pan=$('photoPan'),large=$('photoBig'),zoomBtn=$('zoomPhoto');
+let order=[],selected=0;
+function zoomPhoto(active,ev){
+ const rect=pan.getBoundingClientRect();
+ const x=ev&&rect.width?(ev.clientX-rect.left)/rect.width:.5;
+ const y=ev&&rect.height?(ev.clientY-rect.top)/rect.height:.5;
+ pan.classList.toggle('big',active);
+ pan.scrollLeft=active?pan.scrollWidth*x-pan.clientWidth/2:0;
+ pan.scrollTop=active?pan.scrollHeight*y-pan.clientHeight/2:0;
+ zoomBtn.setAttribute('aria-pressed',String(active));
+ zoomBtn.title=active?'Reduzir foto':'Ampliar detalhe';
+ zoomBtn.setAttribute('aria-label',zoomBtn.title);
+ zoomBtn.innerHTML=lens(!active);
+}
+function showPhoto(step=0){
+ if(!order.length)return;
+ selected=(selected+step+order.length)%order.length;
+ const x=order[selected];
+ zoomPhoto(false);
+ $('photoTitle').textContent=x.name;
+ $('photoMeta').textContent=x.g+' · '+(selected+1)+' de '+order.length;
+ $('prevPhoto').disabled=$('nextPhoto').disabled=order.length<2;
+ $('photoError').hidden=true;zoomBtn.hidden=false;large.hidden=false;
+ large.alt=x.name;
+ large.onerror=()=>{if(!viewer.open)return;large.hidden=true;zoomBtn.hidden=true;$('photoError').hidden=false};
+ large.src=photoPath(photoKey(x));
+}
+function openPhoto(x){
+ order=shown.filter(({k})=>!folded.has(k)).flatMap(({indices})=>indices.map(i=>items[i])).filter(photoKey);
+ selected=order.indexOf(x);
+ if(selected<0)return;
+ viewer.showModal();showPhoto();
+}
+viewer.addEventListener('click',e=>{
+ if(e.target===viewer){const b=viewer.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)viewer.close()}
+});
+viewer.addEventListener('close',()=>{order=[];large.onerror=null;large.removeAttribute('src');zoomPhoto(false)});
+viewer.addEventListener('keydown',e=>{
+ if(pan.classList.contains('big'))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPhoto(e.key==='ArrowLeft'?-1:1)}
+});
+$('prevPhoto').onclick=()=>showPhoto(-1);
+$('nextPhoto').onclick=()=>showPhoto(1);
+zoomBtn.onclick=()=>zoomPhoto(!pan.classList.contains('big'));
+large.onclick=e=>zoomPhoto(!pan.classList.contains('big'),e);
+async function collectPhotos(snapshot){
+ const photos={},keys=[...new Set(snapshot.items.map(photoKey).filter(Boolean))];let current=0;
+ async function worker(){
+  while(current<keys.length){
+   const k=keys[current++];
+   if(bank[k]){photos[k]=bank[k];continue}
+   const r=await fetch(photoPath(k),{credentials:'omit',referrerPolicy:'no-referrer',cache:'force-cache',signal:AbortSignal.timeout(18000)});
+   if(!r.ok)throw Error('photo');
+   const b=await r.blob();
+   if(!b.type.startsWith('image/webp'))throw Error('format');
+   photos[k]=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result.split(',')[1]);reader.onerror=no;reader.readAsDataURL(b)});
+  }
+ }
+ await Promise.all(Array.from({length:5},worker));return photos;
+}
+
+function oldThumb(x){
 const name=clean(x.name), a=[['allen|torx','allen'],['grifo','grip'],['chave|ajustavel','span'],['broca','bits'],['fita|tape','tape'],['alicate|crimp|decap','pliers'],['fase|fenda','driver'],['parafusadeira','drill'],['lubrific|cola |spray|ativador|vedante|wd-40','bottle'],['pulseira','brace'],['joelho|curva|luva |sifao','pipe']].find(e=>new RegExp(e[0]).test(name));
 return '<div class="thumb">'+(a?'<svg viewBox="-3 -3 50 50" aria-hidden="true" stroke="#252627" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate('+(a[1]==='bits'||a[1]==='drill'?0:25)+' 22 22)">'+shapes[a[1]]+'</g></svg>':ico(x.bat?'battery':gIcons[groups.indexOf(x.g)]))+'</div>'}
 
@@ -771,6 +918,7 @@ function delta(before,after){
  return updates;
 }
 function install(snapshot){
+ if(snapshot.photoKeys){Object.assign(refs,snapshot.photoKeys);state.photoKeys=refs}
  const pos=window.scrollY;
  items.splice(0,items.length,...structuredClone(snapshot.items));
  state.weeks=structuredClone(snapshot.weeks);state.time=snapshot.time;
@@ -854,10 +1002,17 @@ if(cloud){
 }else{
  $('exit').hidden=true;syncBtn.onclick=backup;syncLabel.textContent='Salvar cópia';syncBtn.title='Salvar cópia HTML';syncBtn.setAttribute('aria-label','Salvar cópia HTML');
 }
-function backup(){
+let preparing=false;
+async function backup(){
+ if(preparing)return;
  if(cloud&&!confirm('A cópia baixada abre sem login. Guardar um arquivo neste dispositivo?'))return;
- const doc=original.cloneNode(true);
- doc.querySelector('#seed').textContent=JSON.stringify(state).replaceAll('<','\\u003c');
+ const snap=structuredClone(state);const doc=original.cloneNode(true);
+ if(cloud){
+ preparing=true;toast('Preparando cópia com fotos…');
+ try{doc.querySelector('#photos').textContent=JSON.stringify(await collectPhotos(snap))}catch{if(!confirm('Algumas fotos não carregaram. Salvar a lista agora e consultar as fotos pela internet?'))return}finally{preparing=false}
+ }
+
+ doc.querySelector('#seed').textContent=JSON.stringify(snap).replaceAll('<','\\u003c');
  const link=document.createElement('a');
  link.download='FazTudo-'+Date.now()+'.html';
  link.href=URL.createObjectURL(new Blob(['<!doctype html>',doc.outerHTML],{type:'text/html;charset=utf-8'}));
@@ -954,6 +1109,7 @@ $('list').onclick=e=>{
  if(btn.hasAttribute('data-group')){const k=Number(btn.dataset.group);folded.has(k)?folded.delete(k):folded.add(k);draw();return}
  const a=btn.dataset.op;if(a==='clear'){go($('cat').value||$('search').value?view:0);return}
  const root=btn.closest('.row'),i=Number(root.dataset.item),x=items[i];
+ if(a==='photo'){openPhoto(x);return}
  if(a==='edit')edit(i);
  if(a==='tick')tick(i);
  if(a==='minus'||a==='plus')update(i,'have',Math.max(0,Math.min(999999,Math.round(((x.have??0)+(a==='plus'?1:-1))*100)/100)),root)
@@ -998,7 +1154,7 @@ $('del').onclick=()=>{
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('past').onclick=()=>panel('Histórico semanal',Object.entries(state.weeks).sort().reverse().map(([d,w])=>'<details><summary>'+dateTitle(d)+' · '+Object.keys(w.ok).length+' conferidos · '+Object.values(w.bat).filter(s=>s==='Pronta').length+' baterias prontas</summary>'+Object.values(w.ok).map(o=>'<p>'+esc(o.name)+' — '+fmt(o.have)+' / '+fmt(o.goal)+'</p>').join('')+items.filter(x=>w.bat[x.id]).map(x=>'<p>'+esc(x.name)+' — '+esc(w.bat[x.id])+'</p>').join('')+'</details>').join(''));
 function help(){
- panel('Como usar o Faz Tudo','<p><b>Conferência semanal</b></p><p>Em Meta, informe quanto quer manter na caixa. Em Tenho, registre a quantidade encontrada. Digite zero para indicar falta total. Use Conferir mesmo quando faltar material. Toque em Conferido para desfazer.</p><p><b>Compras e baterias</b></p><p>Comprar mostra o que falta para atingir a meta. Filtre por grupo ou pesquisa e copie a lista. Confira pedidos em trânsito antes de comprar. O painel não envia pedidos.</p><p>Em Baterias, registre a carga de cada equipamento. A carga e a conferência reiniciam toda segunda-feira. As quantidades continuam.</p><p><b>Salvar o trabalho</b></p><p>'+(cloud?'As alterações são salvas automaticamente para o Master e o William. Aguarde Salvo antes de fechar. Clique em Salvo para atualizar. Para guardar uma cópia offline sem login, use o botão abaixo.':'Esta cópia está offline. Os dados ficam neste navegador e não são enviados para a equipe.')+'</p><button class="primary" id="dup">'+ico('download')+'Salvar cópia HTML</button>');
+ panel('Como usar o Faz Tudo','<p><b>Fotos dos itens</b></p><p>Toque na miniatura para ampliar. Use as setas para percorrer a seleção e a lupa para ver detalhes. As fotos são referências visuais. Confira a medida e o modelo no item.</p><p><b>Conferência semanal</b></p><p>Em Meta, informe quanto quer manter na caixa. Em Tenho, registre a quantidade encontrada. Digite zero para indicar falta total. Use Conferir mesmo quando faltar material. Toque em Conferido para desfazer.</p><p><b>Compras e baterias</b></p><p>Comprar mostra o que falta para atingir a meta. Filtre por grupo ou pesquisa e copie a lista. Confira pedidos em trânsito antes de comprar. O painel não envia pedidos.</p><p>Em Baterias, registre a carga de cada equipamento. A carga e a conferência reiniciam toda segunda-feira. As quantidades continuam.</p><p><b>Salvar o trabalho</b></p><p>'+(cloud?'As alterações são salvas automaticamente para o Master e o William. Aguarde Salvo antes de fechar. Clique em Salvo para atualizar. Para guardar uma cópia offline sem login, use o botão abaixo.':'Esta cópia está offline. Os dados ficam neste navegador e não são enviados para a equipe.')+'</p><button class="primary" id="dup">'+ico('download')+'Salvar cópia HTML</button>');
  $('dup').onclick=()=>{$('panel').close();backup()}
 }
 $('guide').onclick=$('hint').onclick=help;$('printing').onclick=()=>window.print();$('new').onclick=()=>edit(-1);
