@@ -6,7 +6,7 @@ let clerk,opened,mounted=false,opening=false;
 let ready=false,loginError='',catalogFrame,loadingCatalog,template;
 const session=()=>clerk?.session?.id||'';
 function layout(){
-  if(!template)template=fetch('./painel.html?v=catalogo1',{cache:'no-store',redirect:'error'})
+  if(!template)template=fetch('./painel.html?v=folhas2',{cache:'no-store',redirect:'error'})
     .then(r=>{if(!r.ok)throw Error('template');return r.text()})
     .catch(e=>{template=null;throw e});
   return template;

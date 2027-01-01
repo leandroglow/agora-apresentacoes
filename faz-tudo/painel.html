@@ -1033,6 +1033,80 @@ form label>:is(input:not([type=checkbox]),select,textarea){font-size:18px;backgr
  .catalog .grid.row,.catalog .grid.labels{padding-inline:9px}
 }
 </style>
+<style>
+.ft-mini,#ftReports{display:none}
+@media screen {
+ .ft-shelf{--mini-h:60px;display:flow-root;position:sticky;top:var(--ft-inset,0px);z-index:5;isolation:isolate;overflow-anchor:none}
+ .ft-shelf .dock{position:relative;top:auto}
+ .ft-shelf.pinned .hero{clip-path:inset(calc(100% - var(--mini-h)) 0 0 round 0 0 14px 14px);border-radius:0 0 14px 14px}
+ .ft-shelf.pinned .hero .intro{visibility:hidden}
+ .ft-shelf.pinned .artzone{inset:auto 0 0 44%;height:var(--mini-h);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+ .ft-shelf.pinned .art{max-width:95%;width:auto;height:100%;top:0;right:6%;transform:none}
+ .ft-shelf.pinned .ft-mini{position:absolute;inset:auto 0 0;height:var(--mini-h);display:flex;align-items:center;gap:15px;padding-left:2.1%;font:var(--heavy);font-size:29px;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 2px 6px #0006;pointer-events:none}
+ .ft-mini b{font-weight:900;color:#ffa121}
+ .ft-mini span:last-child{font:650 12px/1.2 var(--font);color:#e1e3e6;letter-spacing:.03em;border-left:1px solid #ffffff4a;padding:4px 0 4px 15px}
+ .ft-shelf .dock{padding-top:9px;padding-bottom:10px;margin-top:0}
+ .ft-shelf.pinned{background:linear-gradient(0deg,#111317 0 calc(100% + var(--ft-inset)),transparent calc(100% + var(--ft-inset)));border-radius:0 0 14px 14px}
+ .ft-shelf.pinned .dock:before{background:#111317;box-shadow:0 7px 9px #080a0e40}
+ .ft-shelf .finder{margin-top:8px}
+ #list .row,#list .group{scroll-margin-top:var(--ft-clear,245px)}
+ @media(max-width:760px){
+   .ft-shelf{--mini-h:50px}
+   .ft-shelf.pinned .ft-mini{padding-left:15px;font-size:clamp(19px,5.7vw,26px)}
+   .ft-shelf.pinned .ft-mini span:last-child{display:none}
+   .ft-shelf.pinned .artzone{left:49%}
+   .ft-shelf.pinned .art{right:0}
+   .ft-shelf .dock{padding:7px 0}
+   .ft-shelf .finder{margin-top:6px}
+ }
+ @media(max-height:545px){.ft-shelf{position:relative;top:auto}.ft-shelf .dock{position:static}#list .row{scroll-margin-top:12px}}
+}
+#ftReports.ft-measure{display:block;position:absolute;top:0;left:-200vw;visibility:hidden;pointer-events:none}
+#ftReports{width:191mm;font:12pt/1.2 var(--font);letter-spacing:0;text-align:left;color:#181b20;--amber:#ff9400;--carbon:#1d2024;background:#fff}
+#ftReports *{box-sizing:border-box;font-variant-numeric:tabular-nums}
+.ft-sheet{width:191mm;height:277mm;display:flex;flex-direction:column;overflow:visible;position:relative;break-inside:avoid;page-break-inside:avoid}
+.ft-sheet+.ft-sheet{break-before:page;page-break-before:always}
+.ft-mast{display:flex;flex:none;align-items:center;justify-content:space-between;min-height:15mm;border-bottom:.7mm solid var(--carbon);position:relative;padding:0 .7mm 2mm 0}
+.ft-mast:after,.ft-bottom:before{content:"";position:absolute;left:0;bottom:-.7mm;width:40mm;border-bottom:.7mm solid var(--amber)}
+.ft-emblem{display:flex;align-items:center;gap:2mm;font:var(--heavy);font-size:22pt;letter-spacing:-.025em}
+.ft-emblem b{color:#ed8100;font-weight:900}
+.ft-emblem svg{height:10mm;width:10mm}
+.ft-title{font:var(--heavy);font-size:17pt;letter-spacing:.01em;text-transform:uppercase}
+.ft-headmeta{font:600 9pt/1.2 var(--font);color:#535962;text-align:right;display:flex;align-items:center;gap:2.6mm}
+.ft-headmeta:before{content:"";display:block;width:5.5mm;height:6mm;transform:skew(-20deg);border-left:1.4mm solid #202225;border-right:1.4mm solid var(--amber);box-shadow:inset 1mm 0 white,inset 2.4mm 0 var(--amber)}
+.ft-lead{flex:none;display:flex;align-items:center;gap:5mm;padding:3mm 1mm 3.5mm 0}
+.ft-lead>.ft-title{font-size:27pt;line-height:1;white-space:nowrap}
+.ft-detail{margin-left:auto;text-align:right;overflow-wrap:anywhere;font-size:10pt;line-height:1.38}
+.ft-detail strong{display:block;font-size:12pt;font-weight:720}
+.ft-grid{display:grid;grid-template-columns:8.5mm minmax(0,1fr) 21mm 18mm 27mm 18mm;align-items:center;text-align:center}
+.ft-grid>span{min-width:0;overflow-wrap:anywhere;padding:0 .6mm}
+.ft-grid>span:nth-child(2){text-align:left;padding-left:1.4mm}
+.ft-cells.ft-carga .ft-grid{grid-template-columns:8.5mm minmax(0,1fr) 38mm 27mm}
+.ft-columns{border-bottom:.3mm solid #bac0c5;min-height:8.2mm;font:750 8.6pt/1.1 var(--font);text-transform:uppercase;letter-spacing:.04em;color:#454950}
+.ft-section{display:flex;align-items:center;min-height:8.7mm;background:#f2f3f4;border-left:1.4mm solid var(--amber);padding:0 2mm;font-size:10pt;font-weight:760;letter-spacing:.025em;text-transform:uppercase;gap:2mm}
+.ft-section em{font-weight:500;font-style:normal;color:#565a62;font-size:8pt;text-transform:none}
+.ft-line{min-height:9.5mm;padding:1.04mm 0;border-bottom:.22mm solid #d2d5d9;font-size:12pt;line-height:1.17;letter-spacing:-.015em}
+.ft-line span:first-child{color:#6b7076;font-size:8.6pt;letter-spacing:.015em}
+.ft-line span:nth-child(2){font-weight:520}
+.ft-line span:nth-child(3){font-weight:650}
+.ft-line .ft-missing{font-weight:730;border-left:.7mm solid var(--amber)}
+.ft-box{display:inline-flex;width:4.6mm;height:4.6mm;border:.35mm solid #61666a;border-radius:.8mm;align-items:center;justify-content:center;vertical-align:middle}
+.ft-box svg{width:4mm;height:4mm;stroke-width:3}
+.ft-bottom{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:10mm;padding-top:2mm;border-top:.6mm solid var(--carbon);margin-top:auto;font-size:9.4pt;font-weight:570}
+.ft-bottom:before{right:0;left:auto;top:-.6mm;bottom:auto;width:42mm}
+.ft-bottom strong{border-right:1.5mm solid var(--amber);padding-right:2.5mm}
+.ft-sheet:before{content:"";position:absolute;left:-2.8mm;top:0;height:13mm;transform:skewY(-20deg);width:1.2mm;background:linear-gradient(#ff9400 70%,white 70% 77%,#22252a 77%)}
+.ft-bottom strong{font-size:10.5pt;font-weight:730}
+.ft-bottom .ft-rule{display:inline-block;border-bottom:.25mm solid #858a90;width:30mm}
+.ft-bottom .ft-range{color:#50565b}
+@media print{
+ @page{size:A4 portrait;margin:9mm}
+ html,body{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:white!important;overflow:visible!important;color-scheme:light}
+ body.ft-output>*:not(#ftReports),body.ft-output:before,body.ft-output:after{display:none!important}
+ body.ft-output #ftReports{display:block!important;position:static!important;visibility:visible!important;margin:0 auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+</style>
 </head><body>
 <header><div class="wrap top">
 <div class="brand"><svg width="44" height="46" viewBox="0 0 46 48" aria-hidden="true"><path fill="#161719" d="M22 0l22 11v24L22 48 0 36V12z"/><path fill="#ff9400" d="M4 14 22 4l8 4-15 16-1 10-10-5zM40 16v17L22 44l-7-4 14-13 6-13z"/><path fill="#fff" d="M9 35l11-13a9 9 0 0111-11l-6 6 1 4 4 1 6-6q3 11-10 12L13 39z"/></svg><span>FAZ<span>TUDO</span></span></div>
@@ -1043,6 +1117,8 @@ form label>:is(input:not([type=checkbox]),select,textarea){font-size:18px;backgr
 <button type="button" class="plain" id="exit" title="Sair da conta Ágora" aria-label="Sair da conta Ágora"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H4v16H4M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></svg><span>Sair</span></button>
 </div></div></header>
 <main class="wrap">
+<div id="ftOrigin" aria-hidden="true"></div>
+<div class="ft-shelf">
 <section class="hero">
 <div class="artzone"><div class="stripe"></div><div class="bench"></div><svg viewBox="0 0 650 310" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="art">
 <defs>
@@ -1129,6 +1205,7 @@ form label>:is(input:not([type=checkbox]),select,textarea){font-size:18px;backgr
 <div class="intro"><div class="date"><i data-i="calendar"></i><span id="week"></span></div>
 <h1>Conferência <b>semanal</b></h1>
 <div class="track"><div class="prolabel"><span id="progress"></span><strong id="percent"></strong></div><div class="rail" aria-hidden="true"><div id="bar"></div></div></div></div>
+<div class="ft-mini" aria-hidden="true"><span>Conferência <b>semanal</b></span><span>Faz Tudo</span></div>
 </section>
 <div class="dock">
 <nav id="tabs" aria-label="Seções do Faz Tudo"></nav>
@@ -1137,6 +1214,7 @@ form label>:is(input:not([type=checkbox]),select,textarea){font-size:18px;backgr
 <label class="select"><i data-i="filter"></i><select id="cat" aria-label="Filtrar por grupo"></select><i data-i="down"></i></label>
 <button id="collapse" class="square" title="Recolher grupos" aria-label="Recolher grupos"></button>
 <button id="guide" class="square" title="Como usar" aria-label="Como usar"><i data-i="info"></i></button>
+</div>
 </div>
 </div>
 <div id="extra"></div>
@@ -1325,6 +1403,7 @@ $('cat').innerHTML='<option value="">Todos os grupos</option>'+options;
 function showCatalog(){
   // The catalog is rendered from its own response. Never initialize the editor here.
   document.body.classList.add('catalog');
+  document.querySelector('.ft-mini span').innerHTML='Guia de <b>itens</b>';
   document.querySelectorAll('footer,#localmode,#box,#panel,#guide,#msg').forEach(el=>el.remove());
   const tools=document.querySelector('.tools');
   tools.innerHTML='<button type="button" class="primary" id="enter"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>Entrar</button>';
@@ -1365,8 +1444,7 @@ function showCatalog(){
     $('extra').innerHTML=filter?'<div class="extra">'+count+(count===1?' resultado':' resultados')+(cat?' em '+esc(cat):'')+' <button class="plain" id="reset">Limpar filtros</button></div>':'';
   }
   function refresh(){
-    render();const edge=document.querySelector('.hero').getBoundingClientRect().bottom;
-    if(edge<0)window.scrollBy(0,edge);
+    render();scrollToList();
   }
   function selectTab(k){
     view=k;$('cat').value='';$('search').value='';folded.clear();
@@ -1547,7 +1625,7 @@ function stats(){
  [...$('tabs').children].forEach((btn,k)=>{btn.classList.toggle('on',k===view);btn.setAttribute('aria-pressed',String(k===view));btn.lastElementChild.innerHTML=vals[k];if(k===2)btn.title=count+' de '+b.length+' baterias prontas'})
 }
 function go(k){view=k;$('cat').value='';$('search').value='';folded.clear();draw();resetScroll()}
-function resetScroll(){const end=document.querySelector('.hero').getBoundingClientRect().bottom;if(end<0)window.scrollBy(0,end)}
+function resetScroll(){scrollToList()}
 function tick(i){
  const x=items[i],keyW=wk,ok=week().ok,prev=ok[x.id],have=x.have;
  if(prev)delete ok[x.id];
@@ -1670,7 +1748,86 @@ function help(){
  panel('Como usar o Faz Tudo','<p><b>Fotos dos itens</b></p><p>Toque na miniatura para ampliar. Use as setas para percorrer a seleção e a lupa para ver detalhes. As fotos são referências visuais. Confira a medida e o modelo no item.</p><p><b>Conferência semanal</b></p><p>Em Meta, informe quanto quer manter na caixa. Em Tenho, registre a quantidade encontrada. Digite zero para indicar falta total. Use Conferir mesmo quando faltar material. Toque em Conferido para desfazer.</p><p><b>Compras e baterias</b></p><p>Comprar mostra o que falta para atingir a meta. Filtre por grupo ou pesquisa e copie a lista. Confira pedidos em trânsito antes de comprar. O painel não envia pedidos.</p><p>Em Baterias, registre a carga de cada equipamento. A carga e a conferência reiniciam toda segunda-feira. As quantidades continuam.</p><p><b>Salvar o trabalho</b></p><p>'+(cloud?'As alterações são salvas automaticamente para o Master e o William. Aguarde Salvo antes de fechar. Clique em Salvo para atualizar. Para guardar uma cópia offline sem login, use o botão abaixo.':'Esta cópia está offline. Os dados ficam neste navegador e não são enviados para a equipe.')+'</p><button class="primary" id="dup">'+ico('download')+'Salvar cópia HTML</button>');
  $('dup').onclick=()=>{$('panel').close();backup()}
 }
-$('guide').onclick=$('hint').onclick=help;$('printing').onclick=()=>window.print();$('new').onclick=()=>edit(-1);
+$('guide').onclick=$('hint').onclick=help;
+function prepareSheets(){
+ const old=$('ftReports');if(old)old.remove();
+ const rows=shown.filter(({k})=>!folded.has(k)).flatMap(({k,indices})=>indices.map(i=>({x:items[i],k})));
+ const report=document.createElement('div');
+ report.id='ftReports';report.className='ft-measure';report.setAttribute('aria-hidden','true');
+ document.body.append(report);
+ const date=new Date().toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});
+ const title=tabs[view],battery=view===2;
+ const hdr=(battery?['Nº','Equipamento','Carga','Conferir']:['Nº','Item','Meta','Tenho',view===3?'Comprar':'Estoque','OK']).map(s=>'<span>'+s+'</span>').join('');
+ const total=rows.length,focus=[$('cat').value,$('search').value.trim()].filter(Boolean).join(' · ');
+ const range=total===1?'1 item':total+' itens';
+ const brand=document.querySelector('header .brand svg').outerHTML;
+ const pages=[];
+ let page,body,last=-1,first;
+ function newSheet(start){
+   page=document.createElement('section');page.className='ft-sheet';
+   const cover=pages.length===0;
+   page.innerHTML='<div class="ft-mast"><div class="ft-emblem">'+brand+'<span>FAZ <b>TUDO</b></span></div>'+
+    (cover?'':'<div class="ft-title">'+esc(title)+'</div>')+
+    '<div class="ft-headmeta">'+date+'</div></div>'+
+    (cover?'<div class="ft-lead"><div class="ft-title">'+esc(title)+'</div><div class="ft-detail"><strong>'+range+'</strong>'+esc(focus||(battery?'Controle de carga':view===3?'Reposição da caixa':'Semana de '+$('week').textContent))+'</div></div>':'')+
+    '<div class="ft-cells'+(battery?' ft-carga':'')+'"><div class="ft-grid ft-columns">'+hdr+'</div></div>'+
+    '<div class="ft-bottom"><span>Responsável &nbsp;<i class="ft-rule"></i></span><span class="ft-range"></span><strong></strong></div>';
+   report.append(page);body=page.querySelector('.ft-cells');last=-1;first=start;pages.push(page);
+ }
+ function endSheet(end){
+   page.querySelector('.ft-range').textContent=!total?'Sem itens':(end===first?'Item '+end:'Itens '+first+' a '+end)+' de '+total;
+ }
+ function addRow(row,n){
+   const {x,k}=row,missing=need(x),done=!!checked(x);
+   const count=q=>q==null?'—':fmt(q);
+   const label=missing===null?(x.goal===null?'Sem meta':'A contar'):missing>0?(view===3?'':(missing>1?'Faltam ':'Falta '))+fmt(missing):'Completo';
+   const check='<span><i class="ft-box">'+((battery?ready(x):done)?ico('check'):'')+'</i></span>';
+   let part='';
+   if(last!==k)part='<div class="ft-section">'+esc(groups[k])+(n>1&&rows[n-2].k===k?'<em>continuação</em>':'')+'</div>';
+   part+='<div class="ft-grid ft-line"><span>'+n+'</span><span>'+esc(x.name)+'</span>'+
+    (battery?'<span>'+esc(week().bat[x.id]||levels[0])+'</span>':
+     '<span>'+count(x.goal)+' '+esc(x.unit)+'</span><span>'+count(x.have)+'</span><span class="'+(missing>0?'ft-missing':'')+'">'+label+'</span>')+check+'</div>';
+   body.insertAdjacentHTML('beforeend',part);
+ }
+ function paginate(target=0){
+   newSheet(1);
+   for(const [idx,row] of rows.entries()){
+     const n=idx+1,prior=body.lastElementChild;
+     addRow(row,n);
+     // Measure with the actual font, including wrapped names and the next group heading.
+     const full=body.getBoundingClientRect().bottom>page.getBoundingClientRect().bottom-44;
+     const balance=target&&pages.length<target&&n-first>=Math.ceil((total-first+1)/(target-pages.length+1));
+     if(n>first&&(full||balance)){
+       while(body.lastElementChild!==prior)body.lastElementChild.remove();
+       endSheet(n-1);newSheet(n);addRow(row,n);
+     }
+     last=row.k;
+   }
+   if(!total)body.insertAdjacentHTML('beforeend','<div class="ft-section">Nenhum item na seleção atual</div>');
+   endSheet(total);
+ }
+ paginate();
+ if(pages.length>1){
+   const packed=pages.splice(0);
+   report.replaceChildren();
+   paginate(packed.length);
+   if(pages.length>packed.length){
+     report.replaceChildren(...packed);pages.splice(0,pages.length,...packed);
+   }
+ }
+ pages.forEach((p,i)=>p.querySelector('.ft-bottom strong').textContent='Página '+(i+1)+' de '+pages.length);
+ report.classList.remove('ft-measure');document.body.classList.add('ft-output');
+}
+function clearSheets(){$('ftReports')?.remove();document.body.classList.remove('ft-output')}
+window.addEventListener('beforeprint',prepareSheets);
+window.addEventListener('afterprint',clearSheets);
+$('printing').onclick=async()=>{
+ if(!shown.some(s=>!folded.has(s.k))){toast('Abra um grupo com itens para imprimir.');return}
+ await document.fonts.ready;
+ prepareSheets();window.print();
+};
+
+$('new').onclick=()=>edit(-1);
 function checkWeek(){if(!cloud&&monday()!==wk){wk=monday();go(0)}}
 setInterval(checkWeek,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkWeek()});
 draw();
@@ -1685,6 +1842,37 @@ if(cloud){
 $('top').onclick=()=>window.scrollTo(0,0);
 window.addEventListener('scroll',()=>{$('top').hidden=window.scrollY<600},{passive:true});
 window.addEventListener('keydown',e=>{if(e.key==='/'&&!document.querySelector('dialog[open]')&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){e.preventDefault();$('search').focus()}});
+function scrollToList(){
+ const marker=document.getElementById('ftOrigin');
+ if(!marker)return;
+ const y=marker.getBoundingClientRect().top;
+ const shelf=document.querySelector('.ft-shelf');
+ const delta=y-parseFloat(shelf.style.getPropertyValue('--ft-inset')||0);
+ if(delta<0)window.scrollBy(0,delta);
+}
+function pinToolbox(){
+ const shelf=document.querySelector('.ft-shelf'),hero=shelf.querySelector('.hero'),dock=shelf.querySelector('.dock');
+ const short=matchMedia('(max-height:545px)');
+ const sync=()=>{
+   const compact=parseFloat(getComputedStyle(shelf).getPropertyValue('--mini-h'))||0;
+   const stuck=!short.matches&&compact>0&&hero.getBoundingClientRect().bottom<=compact+1;
+   shelf.classList.toggle('pinned',stuck);
+ };
+ function refreshSize(){
+   const compact=parseFloat(getComputedStyle(shelf).getPropertyValue('--mini-h'))||0;
+   const inset=short.matches?0:Math.min(0,compact-hero.offsetHeight-hero.offsetTop);
+   shelf.style.setProperty('--ft-inset',inset+'px');
+   document.getElementById('list').style.setProperty('--ft-clear',(compact+dock.offsetHeight+10)+'px');
+   sync();
+ }
+ let frame=0;
+ window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;sync()})},{passive:true});
+ window.addEventListener('resize',refreshSize,{passive:true});
+ if(window.ResizeObserver){const ro=new ResizeObserver(refreshSize);ro.observe(hero);ro.observe(dock)}
+ document.fonts.ready.then(refreshSize);refreshSize();
+}
+pinToolbox();
+
 const panelHero=document.querySelector('.hero');
 if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
  let request=0;
