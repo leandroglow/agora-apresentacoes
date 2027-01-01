@@ -986,11 +986,57 @@ form label>:is(input:not([type=checkbox]),select,textarea){font-size:18px;backgr
 
 </style>
 <style media="print">.find kbd,.localmode{display:none} h1{text-transform:uppercase}.groupTitle{color:#151515}</style>
+<style>
+.catalog #tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.catalog #enter{display:flex;width:auto;align-items:center;gap:8px;font-weight:720;padding:0 20px;min-height:43px}
+.catalog .top{justify-content:space-between}
+.catalog .intro h1{margin:12px 0 5px}
+.catalog .intro p{margin:9px 0 0;color:#cdd2db;font-size:16px;line-height:1.45;max-width:47%;text-wrap:balance}
+.catalog .tab.on,.catalog .tab,.catalog .tab:not(.on):hover{display:flex;justify-content:flex-start;gap:12px}
+.catalog .tab>strong{margin-left:auto}
+.catalog .groupTitle>.ic:last-child{margin-left:auto}
+.catalog .grid.row,.catalog .grid.labels{display:grid!important;grid-template-columns:minmax(0,1fr) 154px;gap:14px;align-items:center}
+.catalog .row .name{grid-column:auto;margin:0;padding:0}
+.catalog .row .name b{max-width:48em}
+.catalog .row .name .thumb{flex:none}
+.catalog .labels>div:first-child{text-align:left}
+.catalog .amount{display:inline-flex;justify-self:center;align-items:baseline;justify-content:center;gap:6px;font-size:20px;font-weight:720;font-variant-numeric:tabular-nums;color:#fff;max-width:100%;overflow-wrap:anywhere;flex-wrap:wrap}
+.catalog .amount small{color:#c3c9d1;font-size:14px;font-weight:510}
+.catalog .grid.labels{font-size:12px;padding-block:9px}
+.catalog .grid.labels>div{margin:0}
+.catalog .grid.labels>div:last-child{text-align:center}
+@media(max-width:760px){
+ .catalog .grid.row,.catalog .grid.labels{grid-template-columns:minmax(0,1fr) 100px;gap:8px}
+ .catalog .grid.labels{font-size:10.5px;letter-spacing:.75px}
+ .catalog .tab.on,.catalog .tab,.catalog .tab:not(.on):hover{padding:10px 13px;gap:9px}
+ .catalog .tab>span{font-size:15px}
+ .catalog .intro p{font-size:13px}
+ .catalog .amount{font-size:18px}
+ .catalog #enter{min-height:39px;font-size:14px;padding-inline:15px}
+}
+@media(max-width:530px){
+ .catalog .intro p{display:none}
+ .catalog .intro h1{margin:12px 0 4px}
+ .catalog .grid.row,.catalog .grid.labels{grid-template-columns:minmax(0,1fr) 78px}
+ .catalog .row .name{gap:10px}
+ .catalog .row .name b{font-size:15px;line-height:1.35}
+ .catalog .row .name .thumb{height:68px;width:68px}
+ .catalog .tab.on,.catalog .tab,.catalog .tab:not(.on):hover{gap:6px;padding:10px}
+ .catalog .tab>span{font-size:14px}
+ .catalog .amount{gap:4px}
+ .catalog .amount small{font-size:13px}
+}
+@media(max-width:365px){
+ .catalog .row .name .thumb{height:54px;width:54px}
+ .catalog .row .name b{font-size:14px}
+ .catalog .tab i{display:none}
+ .catalog .grid.row,.catalog .grid.labels{padding-inline:9px}
+}
+</style>
 </head><body>
 <header><div class="wrap top">
 <div class="brand"><svg width="44" height="46" viewBox="0 0 46 48" aria-hidden="true"><path fill="#161719" d="M22 0l22 11v24L22 48 0 36V12z"/><path fill="#ff9400" d="M4 14 22 4l8 4-15 16-1 10-10-5zM40 16v17L22 44l-7-4 14-13 6-13z"/><path fill="#fff" d="M9 35l11-13a9 9 0 0111-11l-6 6 1 4 4 1 6-6q3 11-10 12L13 39z"/></svg><span>FAZ<span>TUDO</span></span></div>
 <span class="localmode" id="localmode" hidden>Arquivo local</span><div class="tools">
-<button class="plain" title="Histórico semanal" aria-label="Histórico semanal" id="past"><i data-i="history"></i><span>Histórico</span></button>
 <button class="plain" title="Imprimir seleção" aria-label="Imprimir seleção" id="printing"><i data-i="print"></i><span>Imprimir</span></button>
 <button id="cloud" title="Salvar online"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M6 18a5 5 0 0 1-1-9.9A7 7 0 0 1 18 9a4.5 4.5 0 0 1 .2 9"/><path d="m8.5 15.5 2.5 2.6 5.1-5.3"/></svg><span id="cloudText">Salvar</span></button><span id="syncState" role="status" class="sr"></span>
 <button id="new" class="primary"><i data-i="plus"></i>Novo item</button>
@@ -1132,10 +1178,12 @@ form label>:is(input:not([type=checkbox]),select,textarea){font-size:18px;backgr
 <script type="application/json" id="seed">null</script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),key='agora-faztudo-v1-'+location.pathname;
-const cloud=window.parent!==window&&location.href==='about:srcdoc'?parent.fazTudo:null;
-let view=0,index=-1,state=cloud?structuredClone(cloud.data.state):JSON.parse($('seed').textContent);
+const embedded=window.parent!==window&&location.href==='about:srcdoc';
+const guest=embedded&&parent.fazTudoCatalogo?.frame===window.frameElement?parent.fazTudoCatalogo:null;
+const cloud=embedded&&!guest?parent.fazTudo:null;
+let view=0,index=-1,state=guest?{items:guest.items}:cloud?structuredClone(cloud.data.state):JSON.parse($('seed').textContent);
 if(!state){location.replace('/faz-tudo/');throw Error('Abra o Faz Tudo pelo Login')}
-if(!cloud){try{const v=JSON.parse(localStorage.getItem(key));if(v?.time>state.time)state={...v,photoKeys:{...v.photoKeys,...state.photoKeys}}}catch{}}
+if(!cloud&&!guest){try{const v=JSON.parse(localStorage.getItem(key));if(v?.time>state.time)state={...v,photoKeys:{...v.photoKeys,...state.photoKeys}}}catch{}}
 const groups=['Ferramentas','Acessórios e limpeza','Hidráulica','Água fria · 25 mm','Aquatherm · 22 mm','Elétrica','Automação','Proteção'],items=state.items;
 function monday(d=new Date){d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 let wk=cloud?.data.week||monday();function week(){return state.weeks[wk]??={ok:{},bat:{}}}
@@ -1147,7 +1195,6 @@ case:'M4 8h16a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2v-9a2 2 0 012-2Zm4 0V5a2 
 clipboard:'M8 5H6a2 2 0 00-2 2v13a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-2M8 3h8v4H8zM8 14l3 3 5-6',
 battery:'M3 6h15a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V7a1 1 0 011-1Zm19 4v4M11 9l-2 3h4l-2 3',
 cart:'M2 3h3l3 13h11l3-9H6m4 13a1 1 0 11-2 0 1 1 0 112 0m10 0a1 1 0 11-2 0 1 1 0 112 0',
-history:'M3 5v5h5M3 10a9 9 0 119 11 9 9 0 01-8-5M12 7v6l3 2',
 download:'M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4',
 print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1',
 plus:'M12 5v14M5 12h14',minus:'M5 12h14',close:'M6 6l12 12M18 6 6 18',
@@ -1187,7 +1234,7 @@ const gIcons=['wrench','spray','water','pipe','pipe','bolt','auto','shield'];
 const bank=JSON.parse($('photos').textContent),photoRoot='https://apresentacoes.agoracons.com.br/faz-tudo/fotos/';
 const refs=state.photoKeys||{};
 function photoKey(x){
-  const key=refs[x.id];return typeof key==='string'&&/^[0-9a-f]{24}$/.test(key)?key:'';
+  const key=guest?x.photo:refs[x.id];return typeof key==='string'&&/^[0-9a-f]{24}$/.test(key)?key:'';
 }
 function photoPath(key,small=false){
   return bank[key]?'data:image/webp;base64,'+bank[key]:photoRoot+key+(small?'-p':'')+'.webp';
@@ -1272,10 +1319,78 @@ return '<div class="thumb">'+(a?'<svg viewBox="-3 -3 50 50" aria-hidden="true" s
 
 let folded=new Set(),shown=[],buy=[],timer,canStore=true;
 const tabs=['Inventário','A conferir','Baterias','Comprar'],icons=['case','clipboard','battery','cart'],levels=['A verificar','Recarregar','Carregando','Pronta','Trocar pilhas','Revisar'];
-const dateTitle=s=>s.split('-').reverse().join('/');
 const numbers=s=>s===''?null:Number(s);
 const options=groups.map(g=>'<option>'+g+'</option>').join('');
 $('cat').innerHTML='<option value="">Todos os grupos</option>'+options;
+function showCatalog(){
+  // The catalog is rendered from its own response. Never initialize the editor here.
+  document.body.classList.add('catalog');
+  document.querySelectorAll('footer,#localmode,#box,#panel,#guide,#msg').forEach(el=>el.remove());
+  const tools=document.querySelector('.tools');
+  tools.innerHTML='<button type="button" class="primary" id="enter"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>Entrar</button>';
+  $('enter').onclick=guest.signIn;
+  document.querySelector('.intro').innerHTML='<div class="date">'+ico('case')+' Consulta</div><h1>Guia de <b>itens</b></h1><p>Toque nas fotos para ver os detalhes.</p>';
+  const sections=[0,2];
+  $('tabs').innerHTML=sections.map(k=>'<button class="tab" data-view="'+k+'"><i>'+ico(icons[k])+'</i><span>'+tabs[k]+'</span><strong>'+(k?items.filter(x=>x.bat).length:items.length)+'</strong></button>').join('');
+  $('extra').setAttribute('role','status');
+  function itemRow(i){
+    const x=items[i],q=x.quantity;
+    const text=q===null?'<span aria-label="Quantidade não definida">—</span>':fmt(q)+' <small>'+esc(x.unit)+'</small>';
+    return '<div class="grid row" data-item="'+i+'"><div class="name">'+thumb(x)+'<b>'+esc(x.name)+'</b></div><div class="amount">'+text+'</div></div>';
+  }
+  function render(){
+    for(const b of $('tabs').children){
+      const active=Number(b.dataset.view)===view;
+      b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));
+    }
+    const query=clean($('search').value.trim()).split(/\s+/),cat=$('cat').value;
+    const filter=cat||$('search').value.trim();
+    $('cat').parentElement.classList.toggle('filtered',!!cat);
+    shown=[];let count=0,html='';
+    groups.forEach((g,k)=>{
+      if(cat&&cat!==g)return;
+      const indices=items.flatMap((x,i)=>x.g===g&&(!view||x.bat)&&query.every(q=>clean(x.name+' '+x.g).includes(q))?[i]:[]);
+      if(!indices.length)return;
+      shown.push({k,indices});count+=indices.length;
+      const expanded=!folded.has(k);
+      html+='<section class="group" id="group'+k+'"><button class="groupTitle" data-group="'+k+'" aria-expanded="'+expanded+'">'+ico(gIcons[k])+'<strong>'+esc(g)+'</strong><span class="qty">'+indices.length+'</span>'+ico('down')+'</button>';
+      if(expanded)html+='<div class="grid labels"><div>'+(view?'Equipamento':'Item')+'</div><div>Quantidade</div></div>'+indices.map(itemRow).join('');
+      html+='</section>';
+    });
+    $('list').innerHTML=html||'<div class="empty">'+ico('find')+'<p>Nenhum item encontrado.</p></div>';
+    const closed=shown.every(o=>folded.has(o.k));
+    $('collapse').disabled=!count;$('collapse').innerHTML=ico(closed?'expand':'hide');
+    $('collapse').title=closed?'Expandir grupos':'Recolher grupos';
+    $('collapse').setAttribute('aria-label',$('collapse').title);
+    $('extra').innerHTML=filter?'<div class="extra">'+count+(count===1?' resultado':' resultados')+(cat?' em '+esc(cat):'')+' <button class="plain" id="reset">Limpar filtros</button></div>':'';
+  }
+  function refresh(){
+    render();const edge=document.querySelector('.hero').getBoundingClientRect().bottom;
+    if(edge<0)window.scrollBy(0,edge);
+  }
+  function selectTab(k){
+    view=k;$('cat').value='';$('search').value='';folded.clear();
+    for(const opt of $('cat').options)opt.hidden=!!opt.value&&view===2&&!items.some(i=>i.bat&&i.g===opt.value);
+    refresh();
+  }
+  $('list').onclick=e=>{
+    const btn=e.target.closest('button');if(!btn)return;
+    if(btn.dataset.op==='photo'){openPhoto(items[Number(btn.closest('.row').dataset.item)]);return}
+    if(btn.hasAttribute('data-group')){
+      const k=Number(btn.dataset.group);folded.has(k)?folded.delete(k):folded.add(k);
+      render();$('group'+k).querySelector('button').focus({preventScroll:true});
+    }
+  };
+  $('tabs').onclick=e=>{const tab=e.target.closest('[data-view]');if(tab)selectTab(Number(tab.dataset.view))};
+  $('collapse').onclick=()=>{folded=shown.every(y=>folded.has(y.k))?new Set():new Set(shown.map(y=>y.k));refresh()};
+  $('search').oninput=$('cat').onchange=()=>{folded.clear();refresh()};
+  $('extra').onclick=e=>{if(e.target.closest('#reset'))selectTab(view)};
+  render();document.body.classList.add('catalog-ready');
+}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+if(guest){
+  showCatalog();
+}else{
 $('group').innerHTML=options;
 const original=document.documentElement.cloneNode(true);
 function toast(s,undo){
@@ -1417,7 +1532,7 @@ async function backup(){
  link.download='FazTudo-Grafite-'+Date.now()+'.html';
  link.href=URL.createObjectURL(new Blob(['<!doctype html>',doc.outerHTML],{type:'text/html;charset=utf-8'}));
  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
- toast('Cópia HTML preparada com os saldos e o histórico.')
+ toast('Cópia HTML preparada com os saldos e as fotos.')
 }
 function stats(){
  const n=items.filter(checked).length, b=items.filter(i=>i.bat), count=b.filter(ready).length;
@@ -1551,19 +1666,25 @@ $('del').onclick=()=>{
  items.splice(index,1);$('box').close();persist();draw();
  if(canStore)toast('Item excluído.',(()=>{const pos=index;return ()=>{items.splice(pos,0,x);persist();draw()}})())
 };
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-$('past').onclick=()=>panel('Histórico semanal',Object.entries(state.weeks).sort().reverse().map(([d,w])=>'<details><summary>'+dateTitle(d)+' · '+Object.keys(w.ok).length+' conferidos · '+Object.values(w.bat).filter(s=>s==='Pronta').length+' baterias prontas</summary>'+Object.values(w.ok).map(o=>'<p>'+esc(o.name)+' — '+fmt(o.have)+' / '+fmt(o.goal)+'</p>').join('')+items.filter(x=>w.bat[x.id]).map(x=>'<p>'+esc(x.name)+' — '+esc(w.bat[x.id])+'</p>').join('')+'</details>').join(''));
 function help(){
  panel('Como usar o Faz Tudo','<p><b>Fotos dos itens</b></p><p>Toque na miniatura para ampliar. Use as setas para percorrer a seleção e a lupa para ver detalhes. As fotos são referências visuais. Confira a medida e o modelo no item.</p><p><b>Conferência semanal</b></p><p>Em Meta, informe quanto quer manter na caixa. Em Tenho, registre a quantidade encontrada. Digite zero para indicar falta total. Use Conferir mesmo quando faltar material. Toque em Conferido para desfazer.</p><p><b>Compras e baterias</b></p><p>Comprar mostra o que falta para atingir a meta. Filtre por grupo ou pesquisa e copie a lista. Confira pedidos em trânsito antes de comprar. O painel não envia pedidos.</p><p>Em Baterias, registre a carga de cada equipamento. A carga e a conferência reiniciam toda segunda-feira. As quantidades continuam.</p><p><b>Salvar o trabalho</b></p><p>'+(cloud?'As alterações são salvas automaticamente para o Master e o William. Aguarde Salvo antes de fechar. Clique em Salvo para atualizar. Para guardar uma cópia offline sem login, use o botão abaixo.':'Esta cópia está offline. Os dados ficam neste navegador e não são enviados para a equipe.')+'</p><button class="primary" id="dup">'+ico('download')+'Salvar cópia HTML</button>');
  $('dup').onclick=()=>{$('panel').close();backup()}
 }
 $('guide').onclick=$('hint').onclick=help;$('printing').onclick=()=>window.print();$('new').onclick=()=>edit(-1);
-$('top').onclick=()=>window.scrollTo(0,0);
-window.addEventListener('scroll',()=>{$('top').hidden=window.scrollY<600},{passive:true});
-window.addEventListener('keydown',e=>{if(e.key==='/'&&!document.querySelector('dialog[open]')&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){e.preventDefault();$('search').focus()}});
 function checkWeek(){if(!cloud&&monday()!==wk){wk=monday();go(0)}}
 setInterval(checkWeek,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkWeek()});
 draw();
+if(cloud){
+  document.body.classList.add('team-ready');
+  const hint=document.createElement('small');
+  hint.textContent='Nome, grupo, unidade, meta, foto e indicação de bateria aparecem na consulta pública.';
+  hint.style.cssText='color:#ccd1d9;line-height:1.45';
+  $('form').querySelector('.head').after(hint);
+}
+}
+$('top').onclick=()=>window.scrollTo(0,0);
+window.addEventListener('scroll',()=>{$('top').hidden=window.scrollY<600},{passive:true});
+window.addEventListener('keydown',e=>{if(e.key==='/'&&!document.querySelector('dialog[open]')&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){e.preventDefault();$('search').focus()}});
 const panelHero=document.querySelector('.hero');
 if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
  let request=0;

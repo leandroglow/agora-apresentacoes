@@ -3,7 +3,65 @@ const API='https://agora-apresentacoes.vercel.app/api/faz-tudo';
 const PK='pk_live_Y2xlcmsuYXByZXNlbnRhY29lcy5hZ29yYWNvbnMuY29tLmJyJA';
 const $=s=>document.getElementById(s);
 let clerk,opened,mounted=false,opening=false;
+let ready=false,loginError='',catalogFrame,loadingCatalog,template;
 const session=()=>clerk?.session?.id||'';
+function layout(){
+  if(!template)template=fetch('./painel.html?v=catalogo1',{cache:'no-store',redirect:'error'})
+    .then(r=>{if(!r.ok)throw Error('template');return r.text()})
+    .catch(e=>{template=null;throw e});
+  return template;
+}
+function showScreen(screen){
+  $('loading').hidden=screen!=='loading';
+  $('gate').hidden=screen!=='gate';
+  if(catalogFrame)catalogFrame.hidden=screen!=='catalog';
+  if(opened?.frame)opened.frame.hidden=screen!=='team';
+}
+function clearCatalog(){
+  catalogFrame?.remove();catalogFrame=null;delete window.fazTudoCatalogo;
+}
+async function loadCatalog(){
+  if(loadingCatalog||catalogFrame||opened?.active)return;
+  loadingCatalog=true;
+  $('retry').hidden=true;$('catalogStatus').textContent='Abrindo o inventário…';
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+  try{
+    const [data,doc]=await Promise.all([
+      fetch(API+'?view=catalogo',{cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal})
+        .then(r=>{if(!r.ok)throw Error('catalog');return r.json()}),layout()
+    ]);
+    if(opened?.active)return;
+    if(!Array.isArray(data.items)||data.items.some(i=>!Object.hasOwn(i,'quantity')))throw Error('invalid');
+    const f=document.createElement('iframe');
+    f.hidden=true;f.title='Inventário Faz Tudo';f.referrerPolicy='no-referrer';
+    catalogFrame=f;window.fazTudoCatalogo={frame:f,items:data.items,signIn};
+    f.addEventListener('load',()=>{
+      if(catalogFrame!==f)return;
+      if(!f.contentDocument.body.classList.contains('catalog-ready')){
+        clearCatalog();catalogError();return;
+      }
+      if($('gate').hidden&&!opened?.active)showScreen('catalog');
+    },{once:true});
+    f.srcdoc=doc;document.body.append(f);
+  }catch{catalogError()}
+  finally{clearTimeout(timer);loadingCatalog=false}
+}
+function catalogError(){
+  $('catalogStatus').textContent='Não foi possível abrir o inventário. Verifique sua conexão.';
+  $('retry').hidden=false;
+}
+function browse(){
+  if(opened?.active)return;
+  if(mounted){clerk.unmountSignIn($('entry'));mounted=false}
+  showScreen(catalogFrame?'catalog':'loading');void loadCatalog();
+}
+function signIn(){
+  showScreen('gate');
+  if(loginError){fail(loginError);return}
+  if(!ready){alerts('Carregando o login…');return}
+  void open().catch(()=>fail('Não foi possível abrir o login.'));
+}
+$('signin').onclick=signIn;$('back').onclick=browse;$('retry').onclick=()=>void loadCatalog();
 function alerts(msg,buttons=[]){
   $('notice').textContent=msg;
   $('actions').replaceChildren(...buttons.map(([label,run])=>{
@@ -14,7 +72,7 @@ function lock(){
 
   if(opened?.frame)opened.frame.remove();
   opened=null;delete window.fazTudo;
-  $('gate').hidden=false;
+  showScreen('gate');
 }
 function fail(msg){
   lock();
@@ -57,12 +115,12 @@ async function read(c,changes=null,week=null){
 }
 function issue(c,e){
   if(opened!==c)return;
-  if(e.message==='refused')fail('Esta conta não tem acesso ao Faz Tudo. Use a conta da equipe Ágora.');
+  if(e.message==='refused')fail('Esta conta permite apenas consultar o inventário. Para editar, use a conta da equipe.');
   else if(e.message==='session')fail('A sessão expirou. Entre novamente.');
   else fail('Não foi possível carregar o Faz Tudo. Verifique sua conexão e tente novamente.');
 }
 async function start(c){
-  const [data,doc]=await Promise.all([read(c),fetch('./painel.html',{cache:'no-store',redirect:'error'}).then(r=>{if(!r.ok)throw Error('template');return r.text()})]);
+  const [data,doc]=await Promise.all([read(c),layout()]);
   if(!current(c))return;
   const f=document.createElement('iframe');c.frame=f;f.hidden=true;
   f.allow='clipboard-write';f.referrerPolicy='no-referrer';f.title='Faz Tudo';
@@ -79,8 +137,8 @@ async function start(c){
   };
   f.addEventListener('load',()=>{
     if(!current(c))return;
-    if(!f.contentDocument.getElementById('list')?.children.length)return fail('Não foi possível mostrar a lista.');
-    $('gate').hidden=true;f.hidden=false;
+    if(!f.contentDocument.body.classList.contains('team-ready'))return fail('Não foi possível mostrar a lista.');
+    c.active=true;clearCatalog();showScreen('team');
   },{once:true});
   f.srcdoc=doc;document.body.append(f);
 }
@@ -101,13 +159,17 @@ async function open(){
   if(mounted){clerk.unmountSignIn($('entry'));mounted=false}
   const c={id:session(),uid:clerk.user.id,pending:false};opened=c;
   alerts('Abrindo o inventário da equipe…');
-  try{await start(c)}catch(e){issue(c,e)}finally{opening=false}
+  try{await start(c)}catch(e){
+    if($('gate').hidden&&opened===c){opened=null;browse()}
+    else issue(c,e);
+  }finally{opening=false}
 }
 addEventListener('beforeunload',e=>{if(opened?.pending){e.preventDefault();e.returnValue=''}});
 addEventListener('pagehide',lock);
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 (async()=>{
-  if(window.top!==window.self||location.origin!==new URL(ROOT).origin){alerts('Abra o Faz Tudo pelo endereço oficial da Ágora.');return}
+  if(window.top!==window.self||location.origin!==new URL(ROOT).origin){$('catalogStatus').textContent='Abra o Faz Tudo pelo endereço oficial da Ágora.';$('signin').hidden=true;return}
+  void loadCatalog();
   await sdk('https://cdn.jsdelivr.net/npm/@clerk/ui@1/dist/ui.browser.js');
   await sdk('https://cdn.jsdelivr.net/npm/@clerk/clerk-js@6/dist/clerk.browser.js',{'data-clerk-publishable-key':PK});
   clerk=window.Clerk;
@@ -115,9 +177,13 @@ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
     locale:'pt-BR',formButtonPrimary:'Continuar',formFieldLabel__username:'Usuário',formFieldInputPlaceholder__username:'Seu usuário da Ágora',formFieldLabel__password:'Senha',backButton:'Voltar',
     signIn:{start:{title:'Entrar',subtitle:'Use o mesmo login do Sistema Ágora.'},password:{title:'Digite sua senha',subtitle:'Use sua conta da Ágora.'}}
   }});
+  ready=true;
   clerk.addListener(()=>{
     if(opened&&!current(opened)){lock();location.reload();return}
     if(mounted&&session())void open();
   });
-  await open();
-})().catch(()=>fail('Não foi possível carregar o login. Verifique sua conexão e tente novamente.'));
+  if(session()||!$('gate').hidden)await open();
+})().catch(()=>{
+  loginError='Não foi possível carregar o login. Verifique sua conexão e tente novamente.';
+  if(!$('gate').hidden)fail(loginError);
+});
