@@ -77,7 +77,13 @@ function photoSize(file){
     }finally{img.close()}
   })();
 }
-export function mount(root,{api,inventory,name,dirty,exit,back}){
+export function mount(root,{api,inventory:items,name,dirty,exit,back}){
+  // Classify suggestions only. Keep manual entries and all prior service records intact.
+  const inventory=items.filter(x=>{
+    const s=fold(x.name).trim();
+    if(fold(x.g).trim()==='ferramentas')return /^(?:silver tape|fita |disco (?:de corte|diamantado)|lixa )/.test(s);
+    return !/^(?:chave hidraulica|ferro de solda|passa-fio \d+ m|extensao eletrica|pulseira magnetica|balde vonder dobravel)\b/.test(s);
+  });
   let db,mode=0,property='',query='',category='',active=true,form=null,saving=false,processing=false;
   const photos=new Map(),controller=new AbortController(),opt={signal:controller.signal};
   const $=id=>root.querySelector('#mh-'+id);
@@ -123,6 +129,7 @@ export function mount(root,{api,inventory,name,dirty,exit,back}){
   const keywords=v=>[v.title,v.work,v.area,v.category,v.technician,v.notes,v.status,dateBR(v.date),...v.materials.map(m=>m.name)].join(' ');
   const matches=text=>{const normalized=fold(text);return fold(query).trim().split(/\s+/).every(q=>normalized.includes(q))};
   function renderList(){
+    clearPaper();
     const result=$('results');
     if(!mode&&!property){
       let cards=db.properties.map(p=>{
@@ -140,7 +147,7 @@ export function mount(root,{api,inventory,name,dirty,exit,back}){
       filtered.sort((a,b)=>mode===2?a.followUp.localeCompare(b.followUp)||byDate(a,b):mode===3?a.warranty.localeCompare(b.warranty)||byDate(a,b):byDate(a,b));
       if(filtered.length){result.innerHTML=`<div class="timeline">${rowsOf(filtered,v=>card(v))}</div>`;showImages(result);return}
       if(!query&&!category){
-        result.innerHTML=noResults(['note','check','calendar','shield'][mode],['Registre a primeira visita','Nenhuma pendência','Nenhum retorno agendado','Nenhuma garantia ativa'][mode],['Guarde o diagnóstico, o serviço executado e as peças que ficaram no imóvel.','Os serviços marcados como pendentes aparecerão aqui.','Ao registrar uma visita, informe a data prevista para voltar.','Informe o fim da garantia na visita para acompanhar os prazos.'][mode]);return
+        result.innerHTML=noResults(['note','check','calendar','shield'][mode],['Registre a primeira visita','Nenhuma pendência','Nenhum retorno agendado','Nenhuma garantia ativa'][mode],['Guarde o diagnóstico, o serviço executado e os materiais usados.','Os serviços marcados como pendentes aparecerão aqui.','Ao registrar uma visita, informe a data prevista para voltar.','Informe o fim da garantia na visita para acompanhar os prazos.'][mode]);return
       }
     }
     result.innerHTML=noResults('search','Nenhum resultado','Tente outro termo ou limpe os filtros.',btn('clear','','Limpar filtros'));
@@ -151,10 +158,10 @@ export function mount(root,{api,inventory,name,dirty,exit,back}){
     return `<article class="visit" id="v-${v.id}"><div class="vdate"><b>${dateBR(v.date).slice(0,5)}</b><span>${v.date.slice(0,4)}</span></div>
     <div class="vbody"><div class="vtop"><div>${!property?btn('property','house',p.name,p.id,'textbtn'):''}
       <div class="meta">${esc([v.category,v.area].filter(Boolean).join(' · '))}</div><h3>${esc(v.title)}</h3></div>
-      <div class="bar">${mark(v.status,v.status==='Pendente'?'gold':v.status==='Concluído'?'green':'blue')}${iconBtn('editv','edit','Editar visita',v.id)}</div></div>
+      <div class="bar">${mark(v.status,v.status==='Pendente'?'gold':v.status==='Concluído'?'green':'blue')}${iconBtn('print','print','Imprimir visita com fotos',v.id)}${iconBtn('editv','edit','Editar visita',v.id)}</div></div>
      ${v.technician?placeChip('person',v.technician):''}
      ${v.work?`<p class="pre">${esc(v.work)}</p>`:''}
-     ${v.materials.length?`<div class="materials"><h4>Materiais instalados</h4>${rowsOf(v.materials,m=>`<div><span>${esc(m.name)}</span><b>${m.qty.toLocaleString('pt-BR',{maximumFractionDigits:4})} ${esc(m.unit)}</b></div>`)}</div>`:''}
+     ${v.materials.length?`<div class="materials"><h4>Materiais usados</h4>${rowsOf(v.materials,m=>`<div><span>${esc(m.name)}</span><b>${m.qty.toLocaleString('pt-BR',{maximumFractionDigits:4})} ${esc(m.unit)}</b></div>`)}</div>`:''}
      ${v.photos.length?`<div class="pictures">${rowsOf(v.photos,f=>`<button type="button" data-photo="${esc(f.id)}" data-act="zoom" data-id="${esc(f.id)}"><span>${esc(f.stage)}</span></button>`)}</div>`:''}
      ${v.notes?`<p class="pre memo">${esc(v.notes)}</p>`:''}
      ${sameRoom?`<p class="flag">${ico('shield')} Confira a possível cobertura do serviço “${esc(sameRoom.title)}”, realizado em ${dateBR(sameRoom.date)} neste ambiente.</p>`:''}
@@ -209,9 +216,9 @@ export function mount(root,{api,inventory,name,dirty,exit,back}){
     <div class="wide" id="mh-clue" hidden></div>
     ${ctl('title','Serviço *',rec.title,180,'wide','required','Ex. Troca do sifão da bancada')}
     ${memo('work','Diagnóstico e serviço realizado',rec.work,5000,'O que encontrou, o que fez e como verificou o resultado')}
-    <section class="wide hblock"><div class="split"><h3>Materiais instalados</h3>${btn('addm','plus','Adicionar')}</div>
+    <section class="wide hblock"><div class="split"><h3>Materiais usados</h3>${btn('addm','plus','Adicionar')}</div>
     <div id="mh-parts"></div><datalist id="mh-options">${rowsOf(inventory,x=>`<option value="${esc(x.name)}"></option>`)}</datalist>
-    <small>Escolha itens da caixa ou digite uma nova peça. O saldo da caixa continua igual.</small></section>
+    <small>Escolha um consumível da caixa ou digite outro material. O saldo da caixa continua igual.</small></section>
     <section class="wide hblock"><h3>Fotos da visita</h3><div id="mh-pics"></div>
      <div class="uploads">${rowsOf(['Antes','Depois','Registro'],s=>`<label class="mb">${ico('camera')} ${s}<input type="file" accept="image/*" multiple data-stage="${s}"></label>`)}</div><small id="mh-photo-note">Até 6 fotos por visita. Toque na foto para ampliar.</small>
     </section>
@@ -333,18 +340,56 @@ export function mount(root,{api,inventory,name,dirty,exit,back}){
     download(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Agora//Faz Tudo//PT','BEGIN:VEVENT','UID:'+v.id+'@agoracons.com.br','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+v.followUp.replaceAll('-',''),'SUMMARY:'+clean(title),'LOCATION:'+clean(site(v.propertyId).address),'END:VEVENT','END:VCALENDAR',''].join('\r\n'),'text/calendar;charset=utf-8','Retorno-'+v.followUp+'.ics');
   }
   async function copy(v){
-    const summary=[site(v.propertyId).name+' · '+dateBR(v.date),v.title+[v.area].filter(Boolean).map(a=>' · '+a).join(''),v.work,...v.materials.map(m=>m.qty+' '+m.unit+' — '+m.name),v.status,due(v)?'Retorno em '+dateBR(v.followUp):'',v.warranty?'Garantia até '+dateBR(v.warranty):''].filter(Boolean).join('\n');
+    const summary=[site(v.propertyId).name+' · '+dateBR(v.date),v.title+[v.area].filter(Boolean).map(a=>' · '+a).join(''),v.work,v.materials.length?'Materiais usados':'',...v.materials.map(m=>m.qty+' '+m.unit+' — '+m.name),v.status,due(v)?'Retorno em '+dateBR(v.followUp):'',v.warranty?'Garantia até '+dateBR(v.warranty):''].filter(Boolean).join('\n');
     try{await navigator.clipboard.writeText(summary);info('Resumo copiado.')}
     catch{if(active){viewer.innerHTML=iconBtn('closepic','close','Fechar')+'<textarea readonly aria-label="Resumo da visita"></textarea>';const ta=viewer.querySelector('textarea');ta.value=summary;viewer.showModal();ta.select()}}
   }
-  async function printList(){
-    if(!root.querySelector('.visit'))return info('Selecione uma visita para imprimir.');
-    if(root.querySelector('[data-photo]')&&!confirm('Incluir as fotos e os dados desta seleção na impressão?'))return;
-    const pics=[...root.querySelectorAll('.visit [data-photo]')];
-    await Promise.allSettled(pics.map(async b=>{let uri=await picture(b.dataset.photo);if(!b.querySelector('img')){const img=new Image();img.src=uri;b.prepend(img)}await b.querySelector('img').decode()}));
-    if(!active)return;
-    if(pics.some(el=>!el.querySelector('img')?.naturalWidth)&&!confirm('Há fotos que não carregaram. Imprimir mesmo assim?'))return;
-    window.print();
+  // The active filter defines the batch. The printer on a visit always prints only that visit.
+  let paper=null,preparing=false;
+  const selection=id=>Array.from(page.querySelectorAll('.visit'),node=>at(node.id.slice(2)))
+    .filter(v=>v&&(!id||v.id===id)).map(v=>({v,p:site(v.propertyId)}));
+  function clearPaper(){paper?.remove();paper=null}
+  window.addEventListener('beforeprint',()=>{
+    if(!active||paper||!db||root.hidden||editor.open||viewer.open)return;
+    const records=selection();
+    if(!records.length)return;
+    const onScreen=new Map();
+    for(const b of page.querySelectorAll('.visit [data-photo]')){
+      const img=b.querySelector('img');if(img?.naturalWidth)onScreen.set(b.dataset.photo,img.src);
+    }
+    paper=visitSheets(records,onScreen);
+  },opt);
+  window.addEventListener('afterprint',clearPaper,opt);
+  async function printList(id){
+    if(preparing)return;
+    clearPaper();
+    const records=selection(id);
+    if(!records.length)return info('Selecione uma visita para imprimir.');
+    const queue=[...new Set(records.flatMap(({v})=>v.photos.map(p=>p.id)))],images=new Map();
+    const buttons=[...root.querySelectorAll('[data-act="print"]')];
+    preparing=true;buttons.forEach(b=>b.disabled=true);
+    const run=async()=>{
+      while(queue.length&&active){
+        const key=queue.shift();
+        try{
+          const src=await picture(key);
+          const img=new Image();img.src=src;await img.decode();images.set(key,src);
+        }catch{ /* Preserve the record and identify any unavailable photo on paper. */ }
+      }
+    };
+    try{
+      await Promise.all([document.fonts.ready,run(),run(),run()]);
+      if(!active||root.hidden||!buttons.some(b=>b.isConnected))return;
+      clearPaper();paper=visitSheets(records,images);
+      const sheet=paper;
+      await Promise.allSettled([...sheet.querySelectorAll('img')].map(img=>img.decode()));
+      if(active&&sheet.isConnected&&!root.hidden&&buttons.some(b=>b.isConnected)){
+        window.print();
+        // On some mobile browsers print() returns before the print preview opens.
+        if(sheet.isConnected)setTimeout(()=>{if(paper===sheet)clearPaper()},60000);
+      }else clearPaper();
+    }catch{clearPaper();info('Não foi possível preparar a impressão. Tente novamente.')}
+    finally{preparing=false;buttons.forEach(b=>b.disabled=false)}
   }
   root.addEventListener('click',e=>{
     const button=e.target.closest('button[data-act]');
@@ -378,14 +423,99 @@ export function mount(root,{api,inventory,name,dirty,exit,back}){
       case 'ics':ics(at(id));break;
       case 'copy':copy(at(id));break;
       case 'draft':if(form.draft)download(JSON.stringify(form.draft,null,2),'application/json','Rascunho-Faz-Tudo.json');break;
-      case 'print':printList();break;
+      case 'print':printList(id);break;
     }
   },opt);
   editor.addEventListener('cancel',e=>{e.preventDefault();closeForm()},opt);
   viewer.onclose=()=>viewer.replaceChildren();
   load();
   return {destroy(){
-    active=false;controller.abort();clearTimeout(timer);photos.clear();
+    active=false;clearPaper();controller.abort();clearTimeout(timer);photos.clear();
     if(viewer.open)viewer.close();if(editor.open)editor.close();root.replaceChildren();db=null;form=null;
   }};
+}
+
+
+// Mesmo formato A4, marca e margens da listagem de conferência do Faz Tudo.
+function visitSheets(selected,images){
+  const paper=document.createElement('div');
+  paper.id='mh-paper';paper.className='measuring';paper.setAttribute('aria-hidden','true');
+  document.body.append(paper);
+  const issued=dateBR(today()), pages=[];
+  const section=title=>`<div class="rp-label">${esc(title)}</div>`;
+  const pair=(k,v)=>v?`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`:'';
+  const rows=(data,fn)=>data.map(fn).join('');
+  try{
+    for(const [index,{v,p}] of selected.entries()){
+      let cells,footer,part=0;
+      const tag=selected.length===1?'Visita técnica':`Visita ${index+1} de ${selected.length}`;
+      function page(){
+        const more=part++>0;
+        const sheet=document.createElement('section');sheet.className='rp-sheet';
+        sheet.innerHTML=`<div class="rp-head"><div class="rp-mark"><img src="./marca.svg" alt="">FAZ <b>TUDO</b></div>
+          <div class="rp-dept">ÁGORA CONSTRUTORA</div><div class="rp-issue">Emissão<br>${issued}</div></div>
+          <div class="rp-intro"><div>Relatório de visita</div><b>${dateBR(v.date)}</b></div>
+          <div class="rp-body"></div>
+          <div class="rp-foot"><span>Responsável &nbsp;<i></i></span><span>${tag} · ${dateBR(v.date)}</span><strong></strong></div>`;
+        paper.append(sheet);pages.push(sheet);
+        cells=sheet.querySelector('.rp-body');footer=sheet.querySelector('.rp-foot');
+        cells.innerHTML=more?
+          `<div class="rp-context"><b>${esc(p.name)}</b> · ${esc(v.title)} <em> / continuação</em></div>`:
+          `<div class="rp-home"><strong>${esc(p.name)}</strong>${p.address?' <span>'+esc(p.address)+'</span>':''}</div>
+          <div class="rp-facts">${pair('Tipo de serviço',v.category)}${pair('Ambiente',v.area)}${pair('Responsável',v.technician)}</div>
+          <div class="rp-job">${esc(v.title)}</div>
+          <div class="rp-dates">${pair('Situação',v.status)}${pair('Retorno previsto',due(v)?dateBR(v.followUp):'')}${v.warranty?pair('Garantia até',dateBR(v.warranty)):''}</div>`;
+      }
+      const fits=()=>cells.getBoundingClientRect().bottom+10<=footer.getBoundingClientRect().top;
+      function add(html){
+        const el=document.createElement('div');el.className='rp-block';el.innerHTML=html;cells.append(el);return el;
+      }
+      function block(html,next=html){
+        const el=add(html);if(fits())return;
+        el.remove();page();add(next);
+      }
+      // Split only long free text, keeping the heading and first lines together.
+      function prose(title,value){
+        let rest=(value||'').trim(),continued=false;
+        while(rest){
+          const el=add(section(title+(continued?' · continuação':''))+'<div class="rp-text"></div>');
+          const t=el.lastElementChild;t.textContent=rest;
+          if(fits())return;
+          let lo=0,hi=rest.length;
+          while(lo<hi){
+            const mid=Math.ceil((lo+hi)/2);t.textContent=rest.slice(0,mid);
+            if(fits())lo=mid;else hi=mid-1;
+          }
+          if(lo<Math.min(96,rest.length)&&el.previousElementSibling?.className!=='rp-context'){
+            el.remove();page();continue;
+          }
+          if(!lo)throw Error('layout');
+          const split=Math.max(rest.lastIndexOf(' ',lo),rest.lastIndexOf('\n',lo));
+          if(split>lo*.75)lo=split;
+          if(/[\uD800-\uDBFF]/.test(rest[lo-1]))lo--;
+          t.textContent=rest.slice(0,lo).trimEnd();
+          rest=rest.slice(lo).trimStart();continued=true;page();
+        }
+      }
+      page();
+      prose('Diagnóstico e serviço realizado',v.work);
+      v.materials.forEach((m,i)=>{
+        const row=`<div class="rp-item"><span>${esc(m.name)}</span><b>${m.qty.toLocaleString('pt-BR',{maximumFractionDigits:4})} ${esc(m.unit)}</b></div>`;
+        block((i?'':section('Materiais usados'))+row,section('Materiais usados'+(i?' · continuação':''))+row);
+      });
+      prose('Observações e próximos passos',v.notes);
+      const order=['Antes','Depois','Registro'];
+      const pics=[...v.photos].sort((a,b)=>order.indexOf(a.stage)-order.indexOf(b.stage));
+      for(let i=0;i<pics.length;i+=2){
+        const html=`<div class="rp-pics">${rows(pics.slice(i,i+2),photo=>{
+          const uri=images.get(photo.id);
+          return `<figure>${uri?'<img alt="" src="'+esc(uri)+'">':'<div class="rp-missing">Foto indisponível</div>'}<figcaption>${esc(photo.stage)}</figcaption></figure>`;
+        })}</div>`;
+        block((i?'':section('Fotos da visita'))+html,section('Fotos da visita'+(i?' · continuação':''))+html);
+      }
+    }
+    pages.forEach((el,i)=>el.querySelector('.rp-foot strong').textContent=`Página ${i+1} de ${pages.length}`);
+    paper.classList.remove('measuring');
+    return paper;
+  }catch(error){paper.remove();throw error}
 }

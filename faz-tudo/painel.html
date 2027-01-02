@@ -1614,7 +1614,7 @@ async function sync(manual=false){
 }
 if(cloud){
  $('exit').onclick=cloud.exit;
- window.listForMaintenance=()=>state.items.map(({name,unit})=>({name,unit}));
+ window.listForMaintenance=()=>state.items.map(({name,unit,g})=>({name,unit,g}));
  addMaintenanceLink();
  syncBtn.onclick=()=>{document.activeElement?.blur();void sync(true)};
  noticeSaved();
