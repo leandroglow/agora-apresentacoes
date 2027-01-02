@@ -506,12 +506,32 @@ function visitSheets(selected,images){
       prose('Observações e próximos passos',v.notes);
       const order=['Antes','Depois','Registro'];
       const pics=[...v.photos].sort((a,b)=>order.indexOf(a.stage)-order.indexOf(b.stage));
-      for(let i=0;i<pics.length;i+=2){
-        const html=`<div class="rp-pics">${rows(pics.slice(i,i+2),photo=>{
-          const uri=images.get(photo.id);
-          return `<figure>${uri?'<img alt="" src="'+esc(uri)+'">':'<div class="rp-missing">Foto indisponível</div>'}<figcaption>${esc(photo.stage)}</figcaption></figure>`;
-        })}</div>`;
-        block((i?'':section('Fotos da visita'))+html,section('Fotos da visita'+(i?' · continuação':''))+html);
+      // Prefer one row for three photos. Fit the actual free space before opening a new sheet.
+      const photoRow=list=>`<div class="rp-pics">${rows(list,photo=>{
+        const uri=images.get(photo.id);
+        return `<figure>${uri?'<img alt="" src="'+esc(uri)+'">':'<div class="rp-missing">Foto indisponível</div>'}<figcaption>${esc(photo.stage)}</figcaption></figure>`;
+      })}</div>`;
+      function placePhotos(lines,title,preferred){
+        const el=add((title?section(title):'')+lines.map(photoRow).join(''));
+        const height=mm=>el.style.setProperty('--rp-height',mm+'mm');
+        height(preferred);
+        if(fits())return true;
+        const excess=cells.getBoundingClientRect().bottom+12-footer.getBoundingClientRect().top;
+        height(Math.max(32,Math.floor(preferred-excess*25.4/96/lines.length)));
+        if(fits())return true;
+        el.remove();return false;
+      }
+      if(pics.length){
+        const title='Fotos da visita',count=pics.length,cols=count===4?2:3;
+        const lines=count<=cols?[pics]:[pics.slice(0,cols),pics.slice(cols)];
+        const preferred=count<3?48:count===3?45:42;
+        if(placePhotos(lines,title,preferred))continue;
+        if(count===4&&placePhotos([pics],title,35))continue;
+        if(lines.length===2&&placePhotos([lines[0]],title,42)){
+          page();placePhotos([lines[1]],title+' · continuação',45);
+        }else{
+          page();placePhotos(lines,title,preferred);
+        }
       }
     }
     pages.forEach((el,i)=>el.querySelector('.rp-foot strong').textContent=`Página ${i+1} de ${pages.length}`);

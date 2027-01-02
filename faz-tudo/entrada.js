@@ -15,7 +15,7 @@ const screenTitle=()=>{
 screenTitle();
 const session=()=>clerk?.session?.id||'';
 function layout(){
-  if(!template)template=fetch('./painel.html?v=visitas28',{cache:'no-store',redirect:'error'})
+  if(!template)template=fetch('./painel.html?v=visitas29',{cache:'no-store',redirect:'error'})
     .then(r=>{if(!r.ok)throw Error('template');return r.text()})
     .catch(e=>{template=null;throw e});
   return template;
@@ -153,7 +153,7 @@ async function startMaintenance(c){
   showScreen('history');
   $('historico').innerHTML='<p style="color:white;text-align:center;padding:16vh 12px">Abrindo histórico…</p>';
   try{
-    const {mount}=await import('./historico.js?v=visitas28');
+    const {mount}=await import('./historico.js?v=visitas29');
     if(!current(c))return;
     c.maintenance=mount($('historico'),{
       api:async(body,photo)=>{try{return await maintenanceRequest(c,body,photo)}
