@@ -66,7 +66,7 @@ function publicCatalog({state}){
     return {g,name,unit,quantity:goal,bat,photo};
   })};
 }
-export function createHandler({store,authorize,clock=()=>new Date()}={}){
+export function createHandler({store,historyStore,photoStore,authorize,clock=()=>new Date()}={}){
   let pending;
   async function catalog(){
     // Concurrent visitors share only a sanitized result, never a private response.
@@ -87,6 +87,12 @@ export function createHandler({store,authorize,clock=()=>new Date()}={}){
     if(req.method==='OPTIONS')return res.status(204).end();
     if(!['PUT','GET'].includes(req.method))return res.status(405).json({code:'method'});
     const query=new URL(req.url||'/','https://agora.local').searchParams;
+    if(query.get('view')==='manutencao' && query.getAll('view').length===1){
+      const auth=authorize||(await import('../auth.mjs')).requireInventoryAuth;
+      if(!await auth(req,res))return;
+      const {history}=await import('./faz-tudo-historico.mjs');
+      return history(req,res,{historyStore,photoStore,clock,query});
+    }
     if(query.has('view')){
       if(query.get('view')!=='catalogo'||query.getAll('view').length!==1)return res.status(400).json({code:'view'});
       if(req.method!=='GET')return res.status(405).json({code:'method'});
