@@ -1608,6 +1608,7 @@ async function sync(manual=false){
     return;
   }
   queued=queued||writing;cloud.pending(queued);
+  if(e.message==='invalid'&&writing){notice('error','Revisar','Dados recusados pelo servidor. Guarde uma cópia pelo menu de ajuda.');toast('Alterações não salvas. Guarde uma cópia pelo menu de ajuda antes de sair.');return}
   if(e.message==='week-changed'){notice('error','Revisar','Semana encerrada. Salve uma cópia antes de recarregar.');toast('A semana mudou. Guarde uma cópia no menu de ajuda.');return}
   notice('error',queued?'Repetir':'Atualizar',queued?'Ainda não foi salvo · tente novamente':'Não foi possível atualizar');
   if(manual||writing)toast(queued?'Sem confirmação. Mantenha a página aberta e tente novamente.':'Sem conexão. Tente atualizar de novo.');

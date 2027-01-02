@@ -18,7 +18,7 @@ function validRow(row,id){
     &&label(i.name,240)&&label(i.unit,30)&&typeof i.bat==='boolean'&&qty(i.have)&&qty(i.goal)
     &&typeof i.note==='string'&&i.note.length<=1200
     &&(bat===null||(i.bat&&levels.includes(bat)))
-    &&(ok===null||(exact(ok,['name','have','goal'])&&ok.name===i.name&&ok.have===i.have&&ok.goal===i.goal&&i.goal!==null&&i.have!==null));
+    &&(ok===null||(exact(ok,['name','have','goal'])&&ok.name===i.name&&ok.have===i.have&&ok.goal===i.goal&&i.have!==null));
 }
 export function currentWeek(now=new Date()){
   const t=new Date(now.toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})+'T12:00:00Z');

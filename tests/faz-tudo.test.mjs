@@ -98,3 +98,27 @@ test('hardware group accepts counts; catalog shows only its target',async()=>{
  assert.equal(result.code,200);
  assert.deepEqual(result.data.items,[{g:part.g,name:part.name,unit:'un',quantity:50,bat:false,photo:null}]);
 });
+
+test('a counted item without a target can be checked, saved with other edits, and unchecked',async()=>{
+ const from={...row('a'),item:{...item('a'),goal:null,have:null}};
+ const to={item:{...from.item,have:0},ok:{name:from.item.name,goal:null,have:0},bat:null};
+ const other=row('b',3);other.item.bat=true;other.bat='Pronta';
+ const s=make({items:[from.item,item('b')]});
+ const patch=[{id:'a',from,to},{id:'b',from:row('b'),to:other}];
+ assert.equal((await s.run(patch)).code,200);
+ const saved=(await s.run()).data.state;
+ assert.deepEqual(saved.weeks[week].ok.a,to.ok);
+ assert.equal(saved.items[0].goal,null);
+ assert.equal(saved.weeks[week].bat.b,'Pronta');
+ assert.equal((await s.run([{id:'a',from:to,to:{...to,ok:null}}])).code,200);
+ assert.equal((await s.run()).data.state.weeks[week].ok.a,undefined);
+});
+test('checks require a count and the same target, count and name as the item',async()=>{
+ const s=make();
+ const from=row('a');
+ for(const [have,ok] of [[null,{have:null,goal:null}],[1,{have:1,goal:2}],[1,{have:0,goal:null}],[1,{have:1,goal:null,name:'Outro'}]]){
+   const to={item:{...from.item,have,goal:null},ok:{name:from.item.name,...ok},bat:null};
+   assert.equal((await s.run([{id:'a',from,to}])).code,400);
+ }
+ assert.deepEqual(s.counts,[0,0]);
+});
