@@ -1114,7 +1114,8 @@ form label>:is(input:not([type=checkbox]),select,textarea){font-size:18px;backgr
 .ft-module-nav svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;width:17px;height:17px;flex:none}
 @media(max-width:600px){.ft-module-nav{gap:0;justify-content:space-around}.ft-module-nav span,.ft-module-nav button{font-size:clamp(10px,3vw,12px);gap:5px;padding-inline:2px}.ft-module-nav svg{width:14px}}
 @media print{.ft-module-nav{display:none}}
-</style></head><body>
+</style><style>.name small .checkPart{font-weight:650;color:inherit;border-inline-start:3px solid #d99d3b;display:block;padding-inline-start:8px}@media screen and (max-width:760px){.row .field:nth-child(2) span{max-width:55px;font-size:12.5px}}@media screen and (max-width:380px){.row:not(.bat) .field:nth-child(2),.row:not(.bat) .field:nth-child(3){flex-direction:column;align-items:flex-start}.row:not(.bat) .field:nth-child(3){align-items:flex-end}}</style>
+</head><body>
 <header><div class="wrap top">
 <div class="brand"><svg width="44" height="46" viewBox="0 0 46 48" aria-hidden="true"><path fill="#161719" d="M22 0l22 11v24L22 48 0 36V12z"/><path fill="#ff9400" d="M4 14 22 4l8 4-15 16-1 10-10-5zM40 16v17L22 44l-7-4 14-13 6-13z"/><path fill="#fff" d="M9 35l11-13a9 9 0 0111-11l-6 6 1 4 4 1 6-6q3 11-10 12L13 39z"/></svg><span>FAZ<span>TUDO</span></span></div>
 <span class="localmode" id="localmode" hidden>Arquivo local</span><div class="tools">
@@ -1270,6 +1271,8 @@ let view=0,index=-1,state=guest?{items:guest.items}:cloud?structuredClone(cloud.
 if(!state){location.replace('/faz-tudo/');throw Error('Abra o Faz Tudo pelo Login')}
 if(!cloud&&!guest){try{const v=JSON.parse(localStorage.getItem(key));if(v?.time>state.time)state={...v,photoKeys:{...v.photoKeys,...state.photoKeys}}}catch{}}
 const groups=['Ferramentas','Parafusos e fixadores','Acessórios e limpeza','Hidráulica','Água fria · 25 mm','Aquatherm · 22 mm','Elétrica','Automação','Proteção'],items=state.items;
+const orderByName=new Intl.Collator('pt-BR',{sensitivity:'base',numeric:true});
+const compareItemIndices=(a,b)=>orderByName.compare(items[a].name,items[b].name);
 function monday(now=new Date()){
  const date=new Date(now.toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})+'T12:00:00Z');
  date.setUTCDate(date.getUTCDate()-(date.getUTCDay()+6)%7);
@@ -1455,7 +1458,7 @@ function showCatalog(){
     shown=[];let count=0,html='';
     groups.forEach((g,k)=>{
       if(cat&&cat!==g)return;
-      const indices=items.flatMap((x,i)=>x.g===g&&(!view||x.bat)&&query.every(q=>clean(x.name+' '+x.g).includes(q))?[i]:[]);
+      const indices=items.flatMap((x,i)=>x.g===g&&(!view||x.bat)&&query.every(q=>clean(x.name+' '+x.g).includes(q))?[i]:[]).sort(compareItemIndices);
       if(!indices.length)return;
       shown.push({k,indices});count+=indices.length;
       const expanded=!folded.has(k);
@@ -1659,7 +1662,7 @@ function tick(i){
  const x=items[i],keyW=wk,ok=week().ok,prev=ok[x.id],have=x.have;
  if(prev)delete ok[x.id];
  else{
-  if(x.goal==null){toast('Defina a meta antes de conferir.');return}
+  if(x.goal==null&&x.have==null){toast('Informe o saldo ou a meta antes de conferir.');return}
   if(x.have==null){if(!confirm('Você tem a quantidade da meta de '+x.name+' ('+fmt(x.goal)+' '+x.unit+')? Para indicar falta total, cancele e digite 0 em Tenho.'))return;x.have=x.goal}
   ok[x.id]={name:x.name,have:x.have,goal:x.goal}
  }
@@ -1678,7 +1681,7 @@ function situation(x){
 function mark(x){return '<button data-op="tick" class="tick '+(checked(x)?'done':'')+'" aria-pressed="'+!!checked(x)+'">'+ico('check')+(checked(x)?'Conferido':'Conferir')+'</button>'}
 function row(i){
  const x=items[i],bat=week().bat[x.id]||levels[0];
- const left='<div class="name">'+thumb(x)+'<div><b>'+esc(x.name)+'</b><small>'+esc(x.note)+'</small></div></div>';
+ const left='<div class="name">'+thumb(x)+'<div><b>'+esc(x.name)+'</b><small>'+(/^(Conferir a lata e o canudo|Conferir a bisnaga e o bico)/i.test(x.note)?'<strong class="checkPart">'+esc(x.note)+'</strong>':esc(x.note))+'</small></div></div>';
  const content=view===2?'<label class="charge '+(bat===levels[0]?'':ready(x)?'yes':'wait')+'"><select aria-label="Bateria de '+esc(x.name)+'">'+levels.map(l=>'<option'+(bat===l?' selected':'')+'>'+l+'</option>').join('')+'</select>'+ico('down')+'</label>':field(i,'goal')+field(i,'have')+situation(x)+mark(x);
  return '<div class="row grid'+(view===2?' bat':'')+'" data-item="'+i+'">'+left+content+'<button data-op="edit" class="pencil" title="Editar item" aria-label="Editar '+esc(x.name)+'">'+ico('edit')+'</button></div>'
 }
@@ -1691,7 +1694,7 @@ function draw(){
  const labels=(view===2?['Equipamento','Carga','']:['Item','Meta','Tenho','Estoque','Conferência','']).map(t=>'<div>'+t+'</div>').join('');
  shown=[];buy=[];let html='',length=0;
  groups.forEach((g,k)=>{
-   const indices=items.flatMap((x,i)=>x.g===g&&visible(x,query)?[i]:[]);
+   const indices=items.flatMap((x,i)=>x.g===g&&visible(x,query)?[i]:[]).sort(compareItemIndices);
    if(!indices.length)return;
    shown.push({k,indices});length+=indices.length;
    if(view===3)for(const i of indices){let x=items[i];buy.push(fmt(need(x))+' '+x.unit+' — '+x.name)}
